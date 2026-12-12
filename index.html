@@ -28,10 +28,14 @@
             --danger: #dc2626;
             --danger-bg: #fef2f2;
             --danger-border: #fecaca;
+            --moroso: #991b1b;
+            --moroso-bg: #fee2e2;
+            --moroso-border: #fca5a5;
             --text-main: #0f172a;
             --text-secondary: #475569;
             --text-muted: #64748b;
             --border: #e2e8f0;
+            --sidebar-width: 248px;
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
             --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
             --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
@@ -51,17 +55,154 @@
             padding-bottom: 40px;
         }
 
+        /* SHELL CON MENÚ LATERAL */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: #e2e8f0;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1e293b;
+            transition: width 0.22s ease, transform 0.25s ease;
+            z-index: 900;
+        }
+
+        /* En PC: cuando se colapsa desde las 3 líneas, se esconde */
+        body.sidebar-collapsed .sidebar {
+            width: 0;
+            overflow: hidden;
+            border-right: none;
+        }
+
+        .sidebar-header {
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: var(--sidebar-width);
+        }
+
+        .sidebar-brand-text {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+        }
+
+        .sidebar-nav {
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: var(--sidebar-width);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 850;
+        }
+
+        /* MÓVIL: menú oculto por defecto y se desliza al abrir */
+        @media (max-width: 960px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: var(--sidebar-width) !important;
+                transform: translateX(-100%);
+                border-right: 1px solid #1e293b !important;
+            }
+
+            body.mobile-sidebar-open .sidebar {
+                transform: translateX(0);
+            }
+
+            body.mobile-sidebar-open .sidebar-backdrop {
+                display: block;
+            }
+        }
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
         /* HEADER / TOPBAR */
         .topbar {
             background: var(--primary);
             color: white;
-            padding: 14px 28px;
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
             border-bottom: 1px solid #1e293b;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hamburger-btn {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            padding: 0;
+        }
+
+        .hamburger-btn:hover {
+            background: #334155;
         }
 
         .brand {
@@ -125,6 +266,7 @@
         /* CONTENEDOR PRINCIPAL */
         .wrapper {
             max-width: 1360px;
+            width: 100%;
             margin: 0 auto;
             padding: 22px 20px 0;
         }
@@ -137,7 +279,7 @@
             margin-bottom: 24px;
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 1120px) {
             .kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -230,7 +372,7 @@
             align-items: start;
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 1080px) {
             .main-grid {
                 grid-template-columns: 1fr;
             }
@@ -284,8 +426,7 @@
             background: var(--surface-alt);
             color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 0 12px;
-            font-size: 1.05rem;
+            padding: 0 11px;
             border-radius: 8px;
         }
 
@@ -297,9 +438,7 @@
             background: #eff6ff;
             color: var(--accent);
             border: 1px solid #bfdbfe;
-            padding: 0 13px;
-            font-size: 1.15rem;
-            font-weight: 700;
+            padding: 0 12px;
             border-radius: 8px;
         }
 
@@ -410,7 +549,7 @@
             border: none;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
@@ -520,10 +659,15 @@
             background: #fcfffe;
         }
 
-        .lead-card.descartado {
+        .lead-card.moroso {
             border-left-color: var(--danger);
+            background: #fffafa;
+        }
+
+        .lead-card.descartado {
+            border-left-color: #94a3b8;
             background: #fafafa;
-            opacity: 0.8;
+            opacity: 0.82;
         }
 
         .lead-top {
@@ -564,7 +708,6 @@
             color: var(--text-secondary);
             padding: 2px 4px;
             border-radius: 4px;
-            font-size: 0.78rem;
             line-height: 1;
         }
 
@@ -606,7 +749,7 @@
         }
 
         .status-pill {
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 99px;
@@ -632,10 +775,16 @@
             border: 1px solid var(--success-border);
         }
 
+        .status-moroso {
+            background: var(--moroso-bg);
+            color: var(--moroso);
+            border: 1px solid var(--moroso-border);
+        }
+
         .status-descartado {
-            background: var(--danger-bg);
-            color: var(--danger);
-            border: 1px solid var(--danger-border);
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
         }
 
         .client-title {
@@ -647,7 +796,7 @@
 
         .data-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 10px;
             background: var(--surface-alt);
             border: 1px solid var(--border);
@@ -656,7 +805,13 @@
             margin-bottom: 12px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 780px) {
+            .data-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
             .data-grid {
                 grid-template-columns: 1fr;
             }
@@ -664,7 +819,7 @@
 
         .data-cell span {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
@@ -678,7 +833,7 @@
         }
 
         .data-cell strong {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-main);
             word-break: break-all;
         }
@@ -692,6 +847,19 @@
             border-radius: 8px;
             padding: 12px;
             margin-bottom: 12px;
+        }
+
+        .loan-box.moroso-box {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+
+        .loan-box.moroso-box .loan-metric span {
+            color: var(--moroso);
+        }
+
+        .loan-box.moroso-box .loan-metric strong {
+            color: var(--danger);
         }
 
         @media (max-width: 600px) {
@@ -767,14 +935,24 @@
             background: #047857;
         }
 
+        .btn-moroso {
+            background: var(--moroso-bg);
+            color: var(--moroso);
+            border: 1px solid var(--moroso-border);
+        }
+
+        .btn-moroso:hover {
+            background: #fecaca;
+        }
+
         .btn-discard {
-            background: var(--danger-bg);
-            color: var(--danger);
-            border: 1px solid var(--danger-border);
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
         }
 
         .btn-discard:hover {
-            background: #fee2e2;
+            background: #e2e8f0;
         }
 
         .btn-copy {
@@ -828,7 +1006,7 @@
         .modal {
             background: white;
             width: 100%;
-            max-width: 460px;
+            max-width: 470px;
             border-radius: 14px;
             padding: 24px;
             box-shadow: var(--shadow-lg);
@@ -879,6 +1057,7 @@
             padding: 10px 12px;
             border-radius: 8px;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .emp-manage-info strong {
@@ -891,11 +1070,28 @@
             color: var(--text-muted);
         }
 
+        .emp-item-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-mini-edit {
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+        }
+
+        .btn-mini-edit:hover {
+            background: #dbeafe;
+        }
+
         .btn-mini-danger {
             background: var(--danger-bg);
             color: var(--danger);
             border: 1px solid var(--danger-border);
-            padding: 5px 9px;
+            padding: 5px 10px;
             font-size: 0.78rem;
         }
 
@@ -953,290 +1149,486 @@
             border: 1px dashed var(--border);
             border-radius: 10px;
         }
+
+        .svg-icon {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-sm {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
 
-    <!-- BARRA SUPERIOR -->
-    <header class="topbar">
-        <div class="brand">
-            <span>Credevip</span>
-            <span class="brand-badge">Préstamos & Turnos</span>
+<div class="app-shell">
+    <!-- MENÚ HAMBURGUESA / PANEL LATERAL IZQUIERDO (CARGADO DESDE menu.html) -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <span class="sidebar-brand-text">Menú Credevip</span>
         </div>
-        <div class="topbar-right">
-            <div class="active-operator-pill" id="topbarShiftStatus">
-                <span class="dot-idle"></span>
-                <span>Sin turno activo</span>
-            </div>
-            <div class="today-date" id="currentDateDisplay"></div>
-        </div>
-    </header>
+        <div id="dynamicMenuMount" class="sidebar-nav"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="cerrarMenuMovil()"></div>
 
-    <div class="wrapper">
-        <!-- INDICADORES DEL DÍA Y OBJETIVO DE HORAS (ARRIBA DEL PANEL) -->
-        <section class="kpi-grid">
-            <div class="kpi-card highlight">
-                <span class="kpi-label">Capital Colocado Hoy</span>
-                <span class="kpi-value" id="kpiEnviadoHoy">$0</span>
-                <span class="kpi-sub" id="kpiCantidadHoy">0 préstamos habilitados hoy</span>
-            </div>
-
-            <div class="kpi-card">
-                <span class="kpi-label">A Devolver (Generado Hoy)</span>
-                <span class="kpi-value" id="kpiDevolverHoy">$0</span>
-                <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta hoy: $0</span>
-            </div>
-
-            <!-- OBJETIVO DE HORAS DEL EMPLEADO EN TURNO -->
-            <div class="kpi-card shift-kpi">
-                <span class="kpi-label">Objetivo de Horas (Turno)</span>
-                <span class="kpi-value" id="kpiObjetivoHoras">0h / 0h</span>
-                <div class="progress-track">
-                    <div class="progress-fill" id="kpiHorasProgress"></div>
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="content-area">
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" title="Alternar menú" onclick="toggleMenu()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="brand">
+                    <span>Credevip</span>
+                    <span class="brand-badge">Préstamos & Turnos</span>
                 </div>
-                <span class="kpi-sub" id="kpiHorasRestantes">Selecciona empleado y turno</span>
             </div>
 
-            <!-- PAGO ESTIMADO DEL TURNO -->
-            <div class="kpi-card">
-                <span class="kpi-label">Pago Objetivo del Turno</span>
-                <span class="kpi-value" style="color: var(--accent);" id="kpiPagoTurno">$0</span>
-                <span class="kpi-sub" id="kpiTarifaInfo">Tarifa por hora: $0</span>
+            <div class="topbar-right">
+                <div class="active-operator-pill" id="topbarShiftStatus">
+                    <span class="dot-idle"></span>
+                    <span>Sin turno activo</span>
+                </div>
+                <div class="today-date" id="currentDateDisplay"></div>
             </div>
-        </section>
+        </header>
 
-        <!-- GRID PRINCIPAL -->
-        <div class="main-grid">
-            <!-- COLUMNA IZQUIERDA -->
-            <div class="left-stack">
+        <div class="wrapper">
+            <!-- INDICADORES DEL DÍA Y OBJETIVO DE HORAS (ARRIBA DEL PANEL) -->
+            <section class="kpi-grid">
+                <div class="kpi-card highlight">
+                    <span class="kpi-label">Capital Colocado Hoy</span>
+                    <span class="kpi-value" id="kpiEnviadoHoy">$0</span>
+                    <span class="kpi-sub" id="kpiCantidadHoy">0 préstamos habilitados hoy</span>
+                </div>
 
-                <!-- 1. CONTROL DE TURNO Y EMPLEADO -->
-                <section class="panel shift-panel">
-                    <div class="panel-title">
-                        <span>Turno & Objetivo de Horas</span>
-                        <span id="shiftBadgeState" style="font-size: 0.72rem; color: var(--accent); font-weight: 700;"></span>
+                <div class="kpi-card">
+                    <span class="kpi-label">A Devolver (Generado Hoy)</span>
+                    <span class="kpi-value" id="kpiDevolverHoy">$0</span>
+                    <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta hoy: $0</span>
+                </div>
+
+                <!-- OBJETIVO DE HORAS DEL EMPLEADO EN TURNO -->
+                <div class="kpi-card shift-kpi">
+                    <span class="kpi-label">Objetivo de Horas (Turno)</span>
+                    <span class="kpi-value" id="kpiObjetivoHoras">0h / 0h</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="kpiHorasProgress"></div>
                     </div>
-                    <p class="panel-subtitle">Selecciona el empleado de turno y las horas objetivo.</p>
+                    <span class="kpi-sub" id="kpiHorasRestantes">Selecciona empleado y turno</span>
+                </div>
 
-                    <div id="shiftSetupBox">
-                        <div class="form-group">
-                            <label for="employeeSelect">Empleado de Turno *</label>
-                            <div class="select-row">
-                                <select id="employeeSelect"></select>
-                                <button type="button" class="btn-icon-tool" title="Gestionar empleados disponibles" onclick="abrirModalGestionEmpleados()">⚙</button>
-                                <button type="button" class="btn-icon-add" title="Agregar nuevo empleado" onclick="abrirModalEmpleado()">+</button>
+                <!-- PAGO ESTIMADO DEL TURNO -->
+                <div class="kpi-card">
+                    <span class="kpi-label">Pago Objetivo del Turno</span>
+                    <span class="kpi-value" style="color: var(--accent);" id="kpiPagoTurno">$0</span>
+                    <span class="kpi-sub" id="kpiTarifaInfo">Tarifa por hora: $0</span>
+                </div>
+            </section>
+
+            <!-- GRID PRINCIPAL -->
+            <div class="main-grid">
+                <!-- COLUMNA IZQUIERDA -->
+                <div class="left-stack">
+
+                    <!-- 1. CONTROL DE TURNO Y EMPLEADO -->
+                    <section class="panel shift-panel">
+                        <div class="panel-title">
+                            <span>Turno & Objetivo de Horas</span>
+                            <span id="shiftBadgeState" style="font-size: 0.72rem; color: var(--accent); font-weight: 700;"></span>
+                        </div>
+                        <p class="panel-subtitle">Selecciona el empleado de turno y las horas objetivo.</p>
+
+                        <div id="shiftSetupBox">
+                            <div class="form-group">
+                                <label for="employeeSelect">Empleado de Turno *</label>
+                                <div class="select-row">
+                                    <select id="employeeSelect"></select>
+                                    <button type="button" class="btn-icon-tool" title="Gestionar y editar empleados" onclick="abrirModalGestionEmpleados()">
+                                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="btn-icon-add" title="Agregar nuevo empleado" onclick="abrirModalEmpleado()">
+                                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
+
+                            <div class="form-group">
+                                <label>Duración del Turno (Horas Objetivo) *</label>
+                                <div class="hours-presets">
+                                    <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(4, this)">4 hs</button>
+                                    <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(6, this)">6 hs</button>
+                                    <button type="button" class="preset-btn active" onclick="seleccionarPresetHoras(8, this)">8 hs</button>
+                                    <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(10, this)">10 hs</button>
+                                </div>
+                                <input type="number" id="targetHoursInput" min="0.5" max="24" step="0.5" value="8" placeholder="Horas objetivo">
+                            </div>
+
+                            <div class="shift-summary-box">
+                                <div class="shift-row-stat">
+                                    <span style="color: var(--text-muted);">Valor hora del empleado:</span>
+                                    <strong id="previewHourlyRate">$0</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: var(--text-muted);">Objetivo a cumplir:</span>
+                                    <strong id="previewTargetHours">8 horas</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: var(--text-main); font-weight: 600;">Total a pagar por turno:</span>
+                                    <strong style="color: var(--success);" id="previewTotalPay">$0</strong>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-start-shift" onclick="iniciarTurno()">
+                                <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                                </svg>
+                                <span>Iniciar Turno de Trabajo</span>
+                            </button>
                         </div>
 
-                        <div class="form-group">
-                            <label>Duración del Turno (Horas Objetivo) *</label>
-                            <div class="hours-presets">
-                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(4, this)">4 hs</button>
-                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(6, this)">6 hs</button>
-                                <button type="button" class="preset-btn active" onclick="seleccionarPresetHoras(8, this)">8 hs</button>
-                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(10, this)">10 hs</button>
+                        <!-- VISTA CUANDO HAY UN TURNO ACTIVO -->
+                        <div id="shiftActiveBox" style="display: none;">
+                            <div style="display:flex; justify-content:flex-end; margin-bottom: 10px;">
+                                <button type="button" class="btn-icon-tool" style="padding: 6px 10px; font-size: 0.8rem;" onclick="abrirModalGestionEmpleados()">
+                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                    </svg>
+                                    <span>Gestionar Empleados</span>
+                                </button>
                             </div>
-                            <input type="number" id="targetHoursInput" min="0.5" max="24" step="0.5" value="8" placeholder="Horas objetivo">
+                            <div class="shift-summary-box" style="background: #eff6ff; border-color: #bfdbfe;">
+                                <div class="shift-row-stat">
+                                    <span style="color: #1e40af;">Operador activo:</span>
+                                    <strong id="activeEmpName" style="color: #0f172a;">-</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: #1e40af;">Inicio de turno:</span>
+                                    <strong id="activeStartTime">-</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: #1e40af;">Objetivo a lograr:</span>
+                                    <strong id="activeGoalText" style="color: var(--accent);">-</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: #1e40af;">Tiempo transcurrido:</span>
+                                    <strong id="activeElapsedText">00:00:00</strong>
+                                </div>
+                                <div class="shift-row-stat">
+                                    <span style="color: #065f46; font-weight: 600;">Pago objetivo turno:</span>
+                                    <strong id="activeTargetPay" style="color: var(--success);">$0</strong>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-end-shift" onclick="finalizarTurno()">
+                                <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
+                                </svg>
+                                <span>Finalizar / Cambiar Turno</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 2. FORMULARIO DE CARGA DE LEAD -->
+                    <section class="panel">
+                        <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
+                        <p class="panel-subtitle">Registra los datos del cliente para generar su ticket.</p>
+
+                        <form id="leadForm">
+                            <div class="form-group">
+                                <label for="whatsapp">WhatsApp *</label>
+                                <input type="tel" id="whatsapp" placeholder="Ej: 5492645123456" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nombre">Nombre y Apellido *</label>
+                                <input type="text" id="nombre" placeholder="Ej: Martín Gómez" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dni">DNI *</label>
+                                <input type="text" id="dni" placeholder="Ej: 36.450.120" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="alias">ALIAS / CBU *</label>
+                                <input type="text" id="alias" placeholder="Ej: martin.gomez.mp" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico (Opcional)</label>
+                                <input type="email" id="email" placeholder="Ej: cliente@correo.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="nota">Monto solicitado / Observaciones</label>
+                                <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span>Generar Ticket</span>
+                            </button>
+                        </form>
+                    </section>
+                </div>
+
+                <!-- DERECHA: BANDEJA DE LEADS Y PRÉSTAMOS -->
+                <main class="panel">
+                    <div class="right-header">
+                        <div>
+                            <h2 class="panel-title">Bandeja de Solicitudes — Credevip</h2>
+                            <p class="panel-subtitle" style="margin-bottom: 0;">Habilita préstamos, marca cobros o registra morosos.</p>
                         </div>
 
-                        <div class="shift-summary-box">
-                            <div class="shift-row-stat">
-                                <span style="color: var(--text-muted);">Valor hora del empleado:</span>
-                                <strong id="previewHourlyRate">$0</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: var(--text-muted);">Objetivo a cumplir:</span>
-                                <strong id="previewTargetHours">8 horas</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: var(--text-main); font-weight: 600;">Total a pagar por turno:</span>
-                                <strong style="color: var(--success);" id="previewTotalPay">$0</strong>
-                            </div>
+                        <div class="tabs" id="statusTabs">
+                            <button class="tab-btn active" data-filter="TODOS" onclick="cambiarFiltro('TODOS', this)">Todos</button>
+                            <button class="tab-btn" data-filter="PENDIENTE" onclick="cambiarFiltro('PENDIENTE', this)">Pendientes</button>
+                            <button class="tab-btn" data-filter="APROBADO" onclick="cambiarFiltro('APROBADO', this)">Habilitados</button>
+                            <button class="tab-btn" data-filter="COBRADO" onclick="cambiarFiltro('COBRADO', this)">Cobrados (%100)</button>
+                            <button class="tab-btn" data-filter="MOROSO" onclick="cambiarFiltro('MOROSO', this)">Morosos</button>
+                            <button class="tab-btn" data-filter="DESCARTADO" onclick="cambiarFiltro('DESCARTADO', this)">Descartados</button>
                         </div>
+                    </div>
 
-                        <button type="button" class="btn-start-shift" onclick="iniciarTurno()">
-                            ▶ Iniciar Turno de Trabajo
+                    <div class="toolbar">
+                        <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código AR-0078#, nombre, DNI, correo, alias o empleado...">
+                        <button type="button" class="btn-export" onclick="exportarCSV()">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Exportar CSV</span>
                         </button>
                     </div>
 
-                    <!-- VISTA CUANDO HAY UN TURNO ACTIVO -->
-                    <div id="shiftActiveBox" style="display: none;">
-                        <div style="display:flex; justify-content:flex-end; margin-bottom: 10px;">
-                            <button type="button" class="btn-icon-tool" style="padding: 5px 10px; font-size: 0.8rem;" onclick="abrirModalGestionEmpleados()">⚙ Gestionar Empleados</button>
-                        </div>
-                        <div class="shift-summary-box" style="background: #eff6ff; border-color: #bfdbfe;">
-                            <div class="shift-row-stat">
-                                <span style="color: #1e40af;">Operador activo:</span>
-                                <strong id="activeEmpName" style="color: #0f172a;">-</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: #1e40af;">Inicio de turno:</span>
-                                <strong id="activeStartTime">-</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: #1e40af;">Objetivo a lograr:</span>
-                                <strong id="activeGoalText" style="color: var(--accent);">-</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: #1e40af;">Tiempo transcurrido:</span>
-                                <strong id="activeElapsedText">00:00:00</strong>
-                            </div>
-                            <div class="shift-row-stat">
-                                <span style="color: #065f46; font-weight: 600;">Pago objetivo turno:</span>
-                                <strong id="activeTargetPay" style="color: var(--success);">$0</strong>
-                            </div>
-                        </div>
-
-                        <button type="button" class="btn-end-shift" onclick="finalizarTurno()">
-                            ■ Finalizar / Cambiar Turno
-                        </button>
-                    </div>
-                </section>
-
-                <!-- 2. FORMULARIO DE CARGA DE LEAD -->
-                <section class="panel">
-                    <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
-                    <p class="panel-subtitle">Registra los datos del cliente para generar su ticket.</p>
-
-                    <form id="leadForm">
-                        <div class="form-group">
-                            <label for="whatsapp">WhatsApp *</label>
-                            <input type="tel" id="whatsapp" placeholder="Ej: 5492645123456" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="nombre">Nombre y Apellido *</label>
-                            <input type="text" id="nombre" placeholder="Ej: Martín Gómez" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="dni">DNI *</label>
-                            <input type="text" id="dni" placeholder="Ej: 36.450.120" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="alias">ALIAS / CBU *</label>
-                            <input type="text" id="alias" placeholder="Ej: martin.gomez.mp" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="nota">Monto solicitado / Observaciones</label>
-                            <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn-submit">+ Generar Ticket</button>
-                    </form>
-                </section>
-            </div>
-
-            <!-- DERECHA: BANDEJA DE LEADS Y PRÉSTAMOS -->
-            <main class="panel">
-                <div class="right-header">
-                    <div>
-                        <h2 class="panel-title">Bandeja de Solicitudes — Credevip</h2>
-                        <p class="panel-subtitle" style="margin-bottom: 0;">Habilita préstamos, marca cobros o descarta leads.</p>
-                    </div>
-
-                    <div class="tabs">
-                        <button class="tab-btn active" data-filter="TODOS" onclick="cambiarFiltro('TODOS', this)">Todos</button>
-                        <button class="tab-btn" data-filter="PENDIENTE" onclick="cambiarFiltro('PENDIENTE', this)">Pendientes</button>
-                        <button class="tab-btn" data-filter="APROBADO" onclick="cambiarFiltro('APROBADO', this)">Habilitados</button>
-                        <button class="tab-btn" data-filter="COBRADO" onclick="cambiarFiltro('COBRADO', this)">Cobrados (%100)</button>
-                        <button class="tab-btn" data-filter="DESCARTADO" onclick="cambiarFiltro('DESCARTADO', this)">Descartados</button>
-                    </div>
-                </div>
-
-                <div class="toolbar">
-                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código AR-0078#, nombre, DNI, alias o empleado...">
-                    <button type="button" class="btn-export" onclick="exportarCSV()">Exportar Excel (CSV)</button>
-                </div>
-
-                <div id="leadsContainer" class="leads-list"></div>
-            </main>
-        </div>
-    </div>
-
-    <!-- MODAL PARA HABILITAR PRÉSTAMO -->
-    <div class="modal-backdrop" id="approveModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>Habilitar Préstamo</h3>
-                <p id="modalClientInfo">Cliente: -</p>
-            </div>
-
-            <form id="approveForm">
-                <input type="hidden" id="approveLeadId">
-
-                <div class="form-group">
-                    <label for="montoEnviado">Monto Enviado / Transferido ($) *</label>
-                    <input type="number" id="montoEnviado" min="1" step="any" placeholder="Ej: 100000" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="montoDevolver">Monto Total a Devolver ($) *</label>
-                    <input type="number" id="montoDevolver" min="1" step="any" placeholder="Ej: 135000" required>
-                </div>
-
-                <div class="summary-preview">
-                    <span>Interés / Ganancia:</span>
-                    <strong id="previewGanancia" style="color: var(--success);">$0</strong>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
-                    <button type="submit" class="btn-confirm-approve">Habilitar Préstamo</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL PARA AGREGAR EMPLEADO RÁPIDO -->
-    <div class="modal-backdrop" id="employeeModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>Agregar Empleado</h3>
-                <p>Registra un empleado y su tarifa por hora trabajada.</p>
-            </div>
-
-            <form id="employeeForm">
-                <div class="form-group">
-                    <label for="newEmpName">Nombre del Empleado *</label>
-                    <input type="text" id="newEmpName" placeholder="Ej: Camila Torres" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="newEmpRate">Pago por Hora ($) *</label>
-                    <input type="number" id="newEmpRate" min="1" step="any" placeholder="Ej: 4500" required>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="cerrarModalEmpleado()">Cancelar</button>
-                    <button type="submit" class="btn-confirm-approve">Guardar Empleado</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL PARA GESTIONAR EMPLEADOS DISPONIBLES -->
-    <div class="modal-backdrop" id="manageEmployeesModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>Gestionar Empleados Disponibles</h3>
-                <p>Consulta o elimina empleados de la lista de turno.</p>
-            </div>
-
-            <div id="manageEmployeesList" class="emp-manage-list"></div>
-
-            <div class="modal-actions" style="justify-content: space-between;">
-                <button type="button" class="btn-copy" onclick="cerrarModalGestionEmpleados(); abrirModalEmpleado();">+ Nuevo Empleado</button>
-                <button type="button" class="btn-cancel" onclick="cerrarModalGestionEmpleados()">Cerrar</button>
+                    <div id="leadsContainer" class="leads-list"></div>
+                </main>
             </div>
         </div>
     </div>
+</div>
 
-    <div class="toast" id="copyToast">Copiado al portapapeles</div>
+<!-- MODAL PARA HABILITAR PRÉSTAMO -->
+<div class="modal-backdrop" id="approveModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Habilitar Préstamo</h3>
+            <p id="modalClientInfo">Cliente: -</p>
+        </div>
+
+        <form id="approveForm">
+            <input type="hidden" id="approveLeadId">
+
+            <div class="form-group">
+                <label for="montoEnviado">Monto Enviado / Transferido ($) *</label>
+                <input type="number" id="montoEnviado" min="1" step="any" placeholder="Ej: 100000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="montoDevolver">Monto Total a Devolver ($) *</label>
+                <input type="number" id="montoDevolver" min="1" step="any" placeholder="Ej: 135000" required>
+            </div>
+
+            <div class="summary-preview">
+                <span>Interés / Ganancia:</span>
+                <strong id="previewGanancia" style="color: var(--success);">$0</strong>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn-confirm-approve">Habilitar Préstamo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL PARA AGREGAR / EDITAR EMPLEADO -->
+<div class="modal-backdrop" id="employeeModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="employeeModalTitle">Agregar Empleado</h3>
+            <p id="employeeModalSubtitle">Registra un empleado y su tarifa por hora trabajada.</p>
+        </div>
+
+        <form id="employeeForm">
+            <input type="hidden" id="editEmpId">
+
+            <div class="form-group">
+                <label for="newEmpName">Nombre del Empleado *</label>
+                <input type="text" id="newEmpName" placeholder="Ej: Camila Torres" required>
+            </div>
+
+            <div class="form-group">
+                <label for="newEmpRate">Pago por Hora ($) *</label>
+                <input type="number" id="newEmpRate" min="1" step="any" placeholder="Ej: 4500" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="cerrarModalEmpleado()">Cancelar</button>
+                <button type="submit" class="btn-confirm-approve" id="employeeSaveBtn">Guardar Empleado</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL PARA GESTIONAR EMPLEADOS DISPONIBLES -->
+<div class="modal-backdrop" id="manageEmployeesModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Gestionar Empleados Disponibles</h3>
+            <p>Edita nombres o tarifas por hora, o elimina empleados de la lista.</p>
+        </div>
+
+        <div id="manageEmployeesList" class="emp-manage-list"></div>
+
+        <div class="modal-actions" style="justify-content: space-between;">
+            <button type="button" class="btn-copy" onclick="cerrarModalGestionEmpleados(); abrirModalEmpleado();">
+                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Nuevo Empleado</span>
+            </button>
+            <button type="button" class="btn-cancel" onclick="cerrarModalGestionEmpleados()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="copyToast">Copiado al portapapeles</div>
 
 <script>
+    // ==========================================
+    // ICONOS SVG REUTILIZABLES
+    // ==========================================
+    const SVG_COPY = `
+        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+    `;
+
+    const SVG_CHECK = `
+        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+    `;
+
+    const SVG_TRASH = `
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+    `;
+
+    // Respaldo de menú por si se abre con file:// sin servidor HTTP
+    const CREDEVIP_MENU_FALLBACK = `
+        <a class="nav-item active" data-page="dashboard" href="index.html">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Tickets y Turnos</span>
+        </a>
+        <a class="nav-item" data-page="morosos" href="#morosos" onclick="event.preventDefault(); filtrarDesdeMenu('MOROSO');">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Morosos</span>
+        </a>
+        <a class="nav-item" data-page="vip100" href="#vip100" onclick="event.preventDefault(); filtrarDesdeMenu('COBRADO');">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Clientes %100</span>
+        </a>
+        <a class="nav-item" data-page="empleados" href="#empleados" onclick="event.preventDefault(); abrirModalGestionEmpleados();">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Empleados</span>
+        </a>
+        <a class="nav-item" data-page="exportar" href="#exportar" onclick="event.preventDefault(); exportarCSV();">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Exportar CSV</span>
+        </a>
+    `;
+
+    async function cargarMenuExterno() {
+        const mount = document.getElementById('dynamicMenuMount');
+        try {
+            const resp = await fetch('menu.html', { cache: 'no-store' });
+            if (!resp.ok) throw new Error('No se pudo cargar menu.html');
+            const htmlText = await resp.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlText, 'text/html');
+            const sourceNav = doc.getElementById('credevip-menu-source');
+            if (sourceNav && sourceNav.innerHTML.trim()) {
+                mount.innerHTML = sourceNav.innerHTML;
+                // Re-ejecutar scripts inline si menu.html incluye onclick handlers ya declarados en window
+                return;
+            }
+            mount.innerHTML = CREDEVIP_MENU_FALLBACK;
+        } catch (err) {
+            mount.innerHTML = CREDEVIP_MENU_FALLBACK;
+        }
+    }
+
+    function toggleMenu() {
+        if (window.innerWidth <= 960) {
+            document.body.classList.toggle('mobile-sidebar-open');
+        } else {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    }
+
+    function cerrarMenuMovil() {
+        document.body.classList.remove('mobile-sidebar-open');
+    }
+
+    function filtrarDesdeMenu(estado) {
+        const tabBtn = document.querySelector(`.tab-btn[data-filter="${estado}"]`);
+        if (tabBtn) {
+            cambiarFiltro(estado, tabBtn);
+        } else {
+            filtroActual = estado;
+            renderLeads();
+        }
+        cerrarMenuMovil();
+    }
+
     // ==========================================
     // ESTADO Y ALMACENAMIENTO LOCAL (CREDEVIP)
     // ==========================================
@@ -1415,7 +1807,7 @@
         if (turnoActivo) {
             setupBox.style.display = 'none';
             activeBox.style.display = 'block';
-            badgeState.textContent = '● EN CURSO';
+            badgeState.textContent = 'EN CURSO';
 
             const pagoObjetivo = turnoActivo.tarifaHora * turnoActivo.horasObjetivo;
             document.getElementById('activeEmpName').textContent = turnoActivo.empleadoNombre;
@@ -1471,7 +1863,7 @@
 
         if (horasCumplidas >= turnoActivo.horasObjetivo) {
             progressEl.classList.add('completed');
-            document.getElementById('kpiHorasRestantes').textContent = '¡Objetivo de horas cumplido!';
+            document.getElementById('kpiHorasRestantes').textContent = 'Objetivo de horas cumplido';
         } else {
             progressEl.classList.remove('completed');
             const faltanMinsTotal = Math.ceil(faltanHoras * 60);
@@ -1481,33 +1873,84 @@
         }
     }
 
-    // Modal agregar empleado
-    function abrirModalEmpleado() {
+    // Modal agregar / editar empleado
+    function abrirModalEmpleado(empId = null) {
+        const editIdInput = document.getElementById('editEmpId');
+        const nameInput = document.getElementById('newEmpName');
+        const rateInput = document.getElementById('newEmpRate');
+        const titleEl = document.getElementById('employeeModalTitle');
+        const subEl = document.getElementById('employeeModalSubtitle');
+        const saveBtn = document.getElementById('employeeSaveBtn');
+
+        if (empId) {
+            const emp = empleados.find(e => e.id === empId);
+            if (!emp) return;
+            editIdInput.value = emp.id;
+            nameInput.value = emp.nombre;
+            rateInput.value = emp.tarifaHora;
+            titleEl.textContent = 'Editar Empleado';
+            subEl.textContent = 'Modifica el nombre o la tarifa por hora del empleado.';
+            saveBtn.textContent = 'Guardar Cambios';
+        } else {
+            editIdInput.value = '';
+            nameInput.value = '';
+            rateInput.value = '';
+            titleEl.textContent = 'Agregar Empleado';
+            subEl.textContent = 'Registra un empleado y su tarifa por hora trabajada.';
+            saveBtn.textContent = 'Guardar Empleado';
+        }
+
         employeeModal.classList.add('open');
-        document.getElementById('newEmpName').focus();
+        nameInput.focus();
     }
 
     function cerrarModalEmpleado() {
         employeeModal.classList.remove('open');
         employeeForm.reset();
+        document.getElementById('editEmpId').value = '';
     }
 
     employeeForm.addEventListener('submit', function(e) {
         e.preventDefault();
+        const editId = document.getElementById('editEmpId').value;
         const nombre = document.getElementById('newEmpName').value.trim();
         const tarifaHora = parseFloat(document.getElementById('newEmpRate').value);
 
         if (!nombre || !tarifaHora || tarifaHora <= 0) return;
 
-        const nuevoEmp = {
-            id: 'EMP-' + Date.now(),
-            nombre,
-            tarifaHora
-        };
+        if (editId) {
+            empleados = empleados.map(emp => {
+                if (emp.id === editId) {
+                    return { ...emp, nombre, tarifaHora };
+                }
+                return emp;
+            });
 
-        empleados.push(nuevoEmp);
-        localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
-        renderSelectEmpleados(nuevoEmp.id);
+            if (turnoActivo && turnoActivo.empleadoId === editId) {
+                turnoActivo.empleadoNombre = nombre;
+                turnoActivo.tarifaHora = tarifaHora;
+                localStorage.setItem('credevip_turno_activo_v1', JSON.stringify(turnoActivo));
+                actualizarInterfazTurno();
+            }
+
+            localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
+            renderSelectEmpleados(editId);
+            if (manageEmployeesModal.classList.contains('open')) {
+                renderListaGestionEmpleados();
+            }
+            mostrarToast('Empleado actualizado');
+        } else {
+            const nuevoEmp = {
+                id: 'EMP-' + Date.now(),
+                nombre,
+                tarifaHora
+            };
+            empleados.push(nuevoEmp);
+            localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
+            renderSelectEmpleados(nuevoEmp.id);
+            mostrarToast('Empleado agregado');
+        }
+
         cerrarModalEmpleado();
     });
 
@@ -1515,6 +1958,7 @@
     function abrirModalGestionEmpleados() {
         renderListaGestionEmpleados();
         manageEmployeesModal.classList.add('open');
+        cerrarMenuMovil();
     }
 
     function cerrarModalGestionEmpleados() {
@@ -1528,15 +1972,21 @@
             return;
         }
 
-        listEl.innerHTML = empleados.map(emp => `
+        listEl.innerHTML = empleados.map(emp => {
+            const idEsc = String(emp.id).replace(/'/g, "\\'");
+            return `
             <div class="emp-manage-item">
                 <div class="emp-manage-info">
                     <strong>${emp.nombre}</strong>
                     <span>Pago por hora: ${formatearMoneda(emp.tarifaHora)}</span>
                 </div>
-                <button type="button" class="btn-mini-danger" onclick="eliminarEmpleado('${emp.id}')">Quitar</button>
+                <div class="emp-item-actions">
+                    <button type="button" class="btn-mini-edit" onclick="cerrarModalGestionEmpleados(); abrirModalEmpleado('${idEsc}')">Editar</button>
+                    <button type="button" class="btn-mini-danger" onclick="eliminarEmpleado('${idEsc}')">Quitar</button>
+                </div>
             </div>
-        `).join('');
+            `;
+        }).join('');
     }
 
     function eliminarEmpleado(id) {
@@ -1559,7 +2009,6 @@
     }
 
     function generarCodigoTicket() {
-        // Comienza en AR-0078# y continúa correlativamente
         const baseInicial = 78;
         if (leads.length === 0) {
             return `AR-${String(baseInicial).padStart(4, '0')}#`;
@@ -1577,9 +2026,8 @@
 
     function actualizarKPIs() {
         const hoyISO = obtenerFechaHoyISO();
-        // Cuentan como colocados/habilitados hoy tanto los APROBADOS como los COBRADOS aprobados hoy
         const habilitadosHoy = leads.filter(l =>
-            (l.estado === 'APROBADO' || l.estado === 'COBRADO') &&
+            (l.estado === 'APROBADO' || l.estado === 'COBRADO' || l.estado === 'MOROSO') &&
             l.fechaAprobacionISO === hoyISO
         );
         const totalEnviadoHoy = habilitadosHoy.reduce((sum, l) => sum + Number(l.montoEnviado || 0), 0);
@@ -1607,6 +2055,7 @@
             nombre: document.getElementById('nombre').value.trim(),
             dni: document.getElementById('dni').value.trim(),
             alias: document.getElementById('alias').value.trim(),
+            email: document.getElementById('email').value.trim(),
             nota: document.getElementById('nota').value.trim(),
             operador: operadorNombre,
             estado: 'PENDIENTE',
@@ -1627,7 +2076,7 @@
         document.getElementById('whatsapp').focus();
     });
 
-    // Habilitar Préstamo (antes Aprobar LEAD)
+    // Habilitar Préstamo
     function abrirModalAprobar(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -1700,6 +2149,29 @@
         mostrarToast('Marcado como COBRADO — Cliente %100');
     }
 
+    // Marcar como MOROSO (nunca se logró cobrar)
+    function marcarMoroso(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+
+        const obs = prompt(`Marcar a ${lead.nombre} (${lead.id}) como MOROSO por falta de cobro.\nObservación (opcional):`);
+        if (obs === null) return;
+
+        leads = leads.map(l => {
+            if (l.id === id) {
+                return {
+                    ...l,
+                    estado: 'MOROSO',
+                    motivoDescarte: obs.trim() || 'Sin cobro registrado'
+                };
+            }
+            return l;
+        });
+        guardarDatos();
+        renderLeads();
+        mostrarToast('Registrado como MOROSO');
+    }
+
     function descartarLead(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -1756,11 +2228,15 @@
         if (!l) return;
 
         let texto = `Credevip — Ticket ${l.id}\n` +
-                    `Estado: ${l.estado}${l.estado === 'COBRADO' ? ' (Cliente %100)' : ''}\n` +
+                    `Estado: ${etiquetaEstado(l.estado)}${l.estado === 'COBRADO' ? ' (Cliente %100)' : ''}\n` +
                     `Cliente: ${l.nombre}\n` +
                     `DNI: ${l.dni}\n` +
                     `WhatsApp: ${l.whatsapp}\n` +
                     `Alias: ${l.alias}`;
+
+        if (l.email) {
+            texto += `\nCorreo: ${l.email}`;
+        }
 
         if (l.montoEnviado !== null && l.montoDevolver !== null) {
             texto += `\nMonto Enviado: ${formatearMoneda(l.montoEnviado)}\n` +
@@ -1775,13 +2251,14 @@
     function cambiarFiltro(nuevoFiltro, btn) {
         filtroActual = nuevoFiltro;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        if (btn) btn.classList.add('active');
         renderLeads();
     }
 
     function etiquetaEstado(estado) {
         if (estado === 'APROBADO') return 'Habilitado';
         if (estado === 'COBRADO') return 'Cobrado';
+        if (estado === 'MOROSO') return 'Moroso';
         if (estado === 'DESCARTADO') return 'Descartado';
         return 'Pendiente';
     }
@@ -1795,6 +2272,7 @@
                 l.nombre.toLowerCase().includes(q) ||
                 l.dni.toLowerCase().includes(q) ||
                 l.alias.toLowerCase().includes(q) ||
+                (l.email || '').toLowerCase().includes(q) ||
                 l.whatsapp.toLowerCase().includes(q) ||
                 (l.operador || '').toLowerCase().includes(q) ||
                 l.id.toLowerCase().includes(q);
@@ -1811,7 +2289,7 @@
 
         leadsContainer.innerHTML = filtrados.map(l => {
             const claseEstado = l.estado.toLowerCase();
-            const tieneMontos = l.estado === 'APROBADO' || l.estado === 'COBRADO';
+            const tieneMontos = l.montoEnviado !== null && l.montoDevolver !== null;
             const ganancia = tieneMontos ? (Number(l.montoDevolver || 0) - Number(l.montoEnviado || 0)) : 0;
             const idEscapado = String(l.id).replace(/'/g, "\\'");
             const dniEscapado = String(l.dni).replace(/'/g, "\\'");
@@ -1822,7 +2300,7 @@
                     <div class="lead-meta">
                         <div class="code-copy-group">
                             <span class="lead-code">${l.id}</span>
-                            <button type="button" class="mini-copy-btn" title="Copiar código de ticket" onclick="copiarTextoRapido('${idEscapado}', 'Ticket')">📋</button>
+                            <button type="button" class="mini-copy-btn" title="Copiar código de ticket" onclick="copiarTextoRapido('${idEscapado}', 'Ticket')">${SVG_COPY}</button>
                         </div>
                         ${l.operador ? `<span class="operator-tag">Turno: ${l.operador}</span>` : ''}
                         <span class="lead-time">${l.fechaCreacion}</span>
@@ -1847,7 +2325,7 @@
                         <span>DNI</span>
                         <div class="data-cell-value">
                             <strong>${l.dni}</strong>
-                            <button type="button" class="mini-copy-btn" title="Copiar DNI" onclick="copiarTextoRapido('${dniEscapado}', 'DNI')">📋</button>
+                            <button type="button" class="mini-copy-btn" title="Copiar DNI" onclick="copiarTextoRapido('${dniEscapado}', 'DNI')">${SVG_COPY}</button>
                         </div>
                     </div>
                     <div class="data-cell">
@@ -1856,10 +2334,16 @@
                             <strong>${l.alias}</strong>
                         </div>
                     </div>
+                    <div class="data-cell">
+                        <span>Correo Electrónico</span>
+                        <div class="data-cell-value">
+                            <strong>${l.email || '—'}</strong>
+                        </div>
+                    </div>
                 </div>
 
                 ${tieneMontos ? `
-                    <div class="loan-box">
+                    <div class="loan-box ${l.estado === 'MOROSO' ? 'moroso-box' : ''}">
                         <div class="loan-metric">
                             <span>Monto Enviado</span>
                             <strong>${formatearMoneda(l.montoEnviado)}</strong>
@@ -1869,14 +2353,14 @@
                             <strong>${formatearMoneda(l.montoDevolver)}</strong>
                         </div>
                         <div class="loan-metric">
-                            <span>Ganancia</span>
+                            <span>${l.estado === 'MOROSO' ? 'Sin Cobrar' : 'Ganancia'}</span>
                             <strong>${formatearMoneda(ganancia)}</strong>
                         </div>
                     </div>
                 ` : ''}
 
-                ${l.estado === 'DESCARTADO' && l.motivoDescarte ? `
-                    <div class="discard-reason"><strong>Motivo:</strong> ${l.motivoDescarte}</div>
+                ${(l.estado === 'DESCARTADO' || l.estado === 'MOROSO') && l.motivoDescarte ? `
+                    <div class="discard-reason"><strong>Detalle:</strong> ${l.motivoDescarte}</div>
                 ` : ''}
 
                 ${l.nota ? `<div class="lead-note">${l.nota}</div>` : ''}
@@ -1893,10 +2377,24 @@
 
                     ${l.estado === 'APROBADO' ? `
                         <button type="button" class="btn-action btn-cobrado" onclick="marcarCobrado('${idEscapado}')">
-                            ✓ Cobrado
+                            ${SVG_CHECK}
+                            <span>Cobrado</span>
+                        </button>
+                        <button type="button" class="btn-action btn-moroso" onclick="marcarMoroso('${idEscapado}')">
+                            Moroso
                         </button>
                         <button type="button" class="btn-action btn-reset-status" onclick="abrirModalAprobar('${idEscapado}')">
                             Editar Montos
+                        </button>
+                        <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${idEscapado}')">
+                            Volver a Pendiente
+                        </button>
+                    ` : ''}
+
+                    ${l.estado === 'MOROSO' ? `
+                        <button type="button" class="btn-action btn-cobrado" onclick="marcarCobrado('${idEscapado}')">
+                            ${SVG_CHECK}
+                            <span>Cobrado</span>
                         </button>
                         <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${idEscapado}')">
                             Volver a Pendiente
@@ -1916,11 +2414,12 @@
                     ` : ''}
 
                     <button type="button" class="btn-action btn-copy" onclick="copiarFicha('${idEscapado}')">
-                        Copiar Ficha
+                        ${SVG_COPY}
+                        <span>Copiar Ficha</span>
                     </button>
 
                     <button type="button" class="btn-action btn-delete-perm" title="Eliminar registro" onclick="eliminarDefinitivo('${idEscapado}')">
-                        🗑
+                        ${SVG_TRASH}
                     </button>
                 </div>
             </article>
@@ -1936,17 +2435,18 @@
             return;
         }
 
-        const headers = ['Ticket', 'Fecha', 'Empleado Turno', 'Estado', 'Clasificacion', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
+        const headers = ['Ticket', 'Fecha', 'Empleado Turno', 'Estado', 'Clasificacion', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Correo', 'Monto Enviado', 'Monto a Devolver', 'Notas / Detalle'];
         const rows = leads.map(l => [
             `"${l.id}"`,
             `"${l.fechaCreacion}"`,
             `"${(l.operador || '').replace(/"/g, '""')}"`,
             etiquetaEstado(l.estado),
-            l.estado === 'COBRADO' ? 'Cliente %100' : '-',
+            l.estado === 'COBRADO' ? 'Cliente %100' : (l.estado === 'MOROSO' ? 'Moroso' : '-'),
             `"${l.nombre.replace(/"/g, '""')}"`,
             `"${l.dni}"`,
             `"${l.whatsapp}"`,
             `"${l.alias}"`,
+            `"${(l.email || '').replace(/"/g, '""')}"`,
             l.montoEnviado || 0,
             l.montoDevolver || 0,
             `"${(l.motivoDescarte || l.nota || '').replace(/"/g, '""')}"`
@@ -1967,10 +2467,12 @@
             cerrarModal();
             cerrarModalEmpleado();
             cerrarModalGestionEmpleados();
+            cerrarMenuMovil();
         }
     });
 
     // Inicialización
+    cargarMenuExterno();
     renderSelectEmpleados();
     actualizarInterfazTurno();
     actualizarKPIs();
