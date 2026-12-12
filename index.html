@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tickets de Clientes</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --whatsapp: #16a34a;
+            --whatsapp-hover: #15803d;
+            --danger: #dc2626;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+            border: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 18px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            margin-top: 6px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Panel Derecho */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+            padding: 10px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .tickets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .ticket-card {
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 16px;
+            background: #fafafa;
+            transition: transform 0.15s;
+        }
+
+        .ticket-card.resuelto {
+            border-left-color: var(--whatsapp);
+            opacity: 0.8;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .ticket-id {
+            background: #dbeafe;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .ticket-date {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .client-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .client-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 8px;
+            font-size: 0.9rem;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .detail-item span {
+            color: var(--muted);
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .ticket-note {
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-wa {
+            background: var(--whatsapp);
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: var(--whatsapp-hover);
+        }
+
+        .btn-copy {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .btn-copy:hover {
+            background: #c7d2fe;
+        }
+
+        .btn-status {
+            background: #f1f5f9;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: var(--danger);
+            margin-left: auto;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+
+        .badge-count {
+            background: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- IZQUIERDA: FORMULARIO -->
+    <section class="panel">
+        <h2>Nuevo Ticket</h2>
+        <form id="ticketForm">
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp *</label>
+                <input type="tel" id="whatsapp" placeholder="Ej: 5492641234567" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre y Apellido *</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dni">DNI *</label>
+                <input type="text" id="dni" placeholder="Ej: 35.123.456" required>
+            </div>
+
+            <div class="form-group">
+                <label for="alias">ALIAS *</label>
+                <input type="text" id="alias" placeholder="Ej: juan.perez.mp" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nota">Detalle / Motivo (Opcional)</label>
+                <textarea id="nota" rows="2" placeholder="Ej: Consulta por pago o pedido #12"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">+ Generar Ticket</button>
+        </form>
+    </section>
+
+    <!-- DERECHA: LISTA DE TICKETS -->
+    <section class="panel">
+        <h2>
+            <span>Tickets Guardados</span>
+            <span class="badge-count" id="ticketCount">0</span>
+        </h2>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, DNI, alias o número de ticket...">
+            <button type="button" class="btn-secondary" onclick="exportarCSV()">Exportar Excel (CSV)</button>
+        </div>
+
+        <div id="ticketsContainer" class="tickets-list">
+            <!-- Los tickets se renderizan aquí -->
+        </div>
+    </section>
+</div>
+
+<script>
+    // Cargar tickets guardados en el navegador
+    let tickets = JSON.parse(localStorage.getItem('app_tickets_clientes')) || [];
+
+    const form = document.getElementById('ticketForm');
+    const container = document.getElementById('ticketsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const ticketCount = document.getElementById('ticketCount');
+
+    // Guardar en localStorage
+    function guardarStorage() {
+        localStorage.setItem('app_tickets_clientes', JSON.stringify(tickets));
+    }
+
+    // Generar número correlativo de ticket
+    function generarNumeroTicket() {
+        if (tickets.length === 0) return 'TCK-0001';
+        const maxNum = tickets.reduce((max, t) => {
+            const num = parseInt(t.id.replace('TCK-', ''), 10);
+            return num > max ? num : max;
+        }, 0);
+        return 'TCK-' + String(maxNum + 1).padStart(4, '0');
+    }
+
+    // Crear nuevo ticket
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const nuevoTicket = {
+            id: generarNumeroTicket(),
+            whatsapp: document.getElementById('whatsapp').value.trim(),
+            nombre: document.getElementById('nombre').value.trim(),
+            dni: document.getElementById('dni').value.trim(),
+            alias: document.getElementById('alias').value.trim(),
+            nota: document.getElementById('nota').value.trim(),
+            estado: 'Pendiente',
+            fecha: new Date().toLocaleString('es-AR', {
+                day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            })
+        };
+
+        tickets.unshift(nuevoTicket); // Agrega al principio
+        guardarStorage();
+        renderTickets(searchInput.value);
+        form.reset();
+        document.getElementById('whatsapp').focus();
+    });
+
+    // Cambiar estado Pendiente / Resuelto
+    function toggleEstado(id) {
+        tickets = tickets.map(t => {
+            if (t.id === id) {
+                t.estado = t.estado === 'Pendiente' ? 'Resuelto' : 'Pendiente';
+            }
+            return t;
+        });
+        guardarStorage();
+        renderTickets(searchInput.value);
+    }
+
+    // Eliminar ticket
+    function eliminarTicket(id) {
+        if (confirm(`¿Seguro que deseas eliminar el ticket ${id}?`)) {
+            tickets = tickets.filter(t => t.id !== id);
+            guardarStorage();
+            renderTickets(searchInput.value);
+        }
+    }
+
+    // Copiar datos del ticket al portapapeles
+    function copiarTicket(id) {
+        const t = tickets.find(item => item.id === id);
+        if (!t) return;
+
+        const texto = `🎫 *Ticket ${t.id}*\n` +
+                      `👤 *Cliente:* ${t.nombre}\n` +
+                      `🪪 *DNI:* ${t.dni}\n` +
+                      `📱 *WhatsApp:* ${t.whatsapp}\n` +
+                      `💳 *Alias:* ${t.alias}` +
+                      (t.nota ? `\n📝 *Detalle:* ${t.nota}` : '');
+
+        navigator.clipboard.writeText(texto).then(() => {
+            alert('Datos del ticket copiados al portapapeles.');
+        });
+    }
+
+    // Limpiar teléfono para enlace de WhatsApp
+    function formatoLinkWhatsApp(telefono, ticket) {
+        const limpio = telefono.replace(/\D/g, '');
+        const mensaje = encodeURIComponent(`Hola ${ticket.nombre}, te escribimos por tu ticket *${ticket.id}*.`);
+        return `https://wa.me/${limpio}?text=${mensaje}`;
+    }
+
+    // Renderizar lista en pantalla
+    function renderTickets(filtro = '') {
+        const termino = filtro.toLowerCase();
+        const filtrados = tickets.filter(t =>
+            t.nombre.toLowerCase().includes(termino) ||
+            t.dni.toLowerCase().includes(termino) ||
+            t.alias.toLowerCase().includes(termino) ||
+            t.whatsapp.toLowerCase().includes(termino) ||
+            t.id.toLowerCase().includes(termino)
+        );
+
+        ticketCount.textContent = filtrados.length;
+
+        if (filtrados.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <p>No hay tickets registrados${filtro ? ' que coincidan con la búsqueda' : ''}.</p>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = filtrados.map(t => `
+            <div class="ticket-card ${t.estado === 'Resuelto' ? 'resuelto' : ''}">
+                <div class="ticket-header">
+                    <div>
+                        <span class="ticket-id">${t.id}</span>
+                        <span class="ticket-date"> • ${t.fecha}</span>
+                    </div>
+                    <strong style="font-size:0.8rem; color: ${t.estado === 'Resuelto' ? '#16a34a' : '#d97706'}">
+                        ● ${t.estado}
+                    </strong>
+                </div>
+
+                <div class="client-name">${t.nombre}</div>
+
+                <div class="client-details">
+                    <div class="detail-item">
+                        <span>WhatsApp</span>
+                        <strong>${t.whatsapp}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>DNI</span>
+                        <strong>${t.dni}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Alias</span>
+                        <strong>${t.alias}</strong>
+                    </div>
+                </div>
+
+                ${t.nota ? `<div class="ticket-note">"${t.nota}"</div>` : ''}
+
+                <div class="ticket-actions">
+                    <a href="${formatoLinkWhatsApp(t.whatsapp, t)}" target="_blank" class="btn-sm btn-wa">
+                        Abrir WhatsApp
+                    </a>
+                    <button type="button" class="btn-sm btn-copy" onclick="copiarTicket('${t.id}')">
+                        Copiar datos
+                    </button>
+                    <button type="button" class="btn-sm btn-status" onclick="toggleEstado('${t.id}')">
+                        ${t.estado === 'Pendiente' ? 'Marcar Resuelto' : 'Reabrir'}
+                    </button>
+                    <button type="button" class="btn-sm btn-delete" onclick="eliminarTicket('${t.id}')">
+                        Eliminar
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Buscar en tiempo real
+    searchInput.addEventListener('input', (e) => {
+        renderTickets(e.target.value);
+    });
+
+    // Exportar a archivo CSV compatible con Excel
+    function exportarCSV() {
+        if (tickets.length === 0) {
+            alert('No hay tickets para exportar.');
+            return;
+        }
+
+        const encabezados = ['Ticket', 'Fecha', 'Estado', 'Nombre y Apellido', 'DNI', 'WhatsApp', 'Alias', 'Detalle'];
+        const filas = tickets.map(t => [
+            t.id,
+            `"${t.fecha}"`,
+            t.estado,
+            `"${t.nombre.replace(/"/g, '""')}"`,
+            `"${t.dni}"`,
+            `"${t.whatsapp}"`,
+            `"${t.alias}"`,
+            `"${(t.nota || '').replace(/"/g, '""')}"`
+        ]);
+
+        const contenidoCSV = '\uFEFF' + [encabezados.join(';'), ...filas.map(f => f.join(';'))].join('\n');
+        const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = `tickets_clientes_${new Date().toISOString().slice(0,10)}.csv`;
+        enlace.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // Inicializar vista
+    renderTickets();
+</script>
+
+</body>
+</html>
