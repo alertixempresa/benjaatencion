@@ -2,59 +2,656 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Credevip — Configuración de Menú</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credevip | Gestor de Menú y Páginas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --sidebar-width: 244px;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: #e2e8f0;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1e293b;
+            transition: width 0.22s ease, transform 0.25s ease;
+            z-index: 900;
+        }
+
+        body.sidebar-collapsed .sidebar {
+            width: 0;
+            overflow: hidden;
+            border-right: none;
+        }
+
+        .sidebar-header {
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid #1e293b;
+            min-width: var(--sidebar-width);
+        }
+
+        .sidebar-brand-text {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+        }
+
+        .sidebar-nav {
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: var(--sidebar-width);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 850;
+        }
+
+        @media (max-width: 960px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: var(--sidebar-width) !important;
+                transform: translateX(-100%);
+                border-right: 1px solid #1e293b !important;
+            }
+
+            body.mobile-sidebar-open .sidebar {
+                transform: translateX(0);
+            }
+
+            body.mobile-sidebar-open .sidebar-backdrop {
+                display: block;
+            }
+        }
+
+        .content-area {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--primary);
+            color: white;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hamburger-btn {
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .hamburger-btn:hover {
+            background: #334155;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-badge {
+            background: var(--accent);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        .wrapper {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 20px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .panel-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--surface-alt);
+            color: var(--text-main);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .icon-presets {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .icon-preset-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            height: 36px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .icon-preset-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .icon-preset-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 11px;
+            margin-top: 4px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .pages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .page-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-alt);
+        }
+
+        .page-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .page-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .page-icon-box svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .page-info {
+            min-width: 0;
+        }
+
+        .page-name {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .page-url {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-delete {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+            padding: 7px 11px;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            font-size: 0.88rem;
+        }
+    </style>
 </head>
 <body>
-    <!--
-      Define aquí los ítems del menú lateral de Credevip.
-      Cada <a class="nav-item" data-page="..." href="..."> contiene un <svg> y un <span>.
-    -->
-    <nav id="credevip-menu-source" aria-label="Navegación Credevip">
-        <a class="nav-item active" data-page="dashboard" href="index.html">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
-                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
-                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
-            </svg>
-            <span>Tickets y Turnos</span>
-        </a>
 
-        <a class="nav-item" data-page="morosos" href="#morosos" onclick="event.preventDefault(); filtrarDesdeMenu('MOROSO');">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <span>Morosos</span>
-        </a>
+<div class="app-shell">
+    <!-- MISMO MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="sidebar-header">
+            <span class="sidebar-brand-text">Páginas</span>
+        </div>
+        <nav id="credevipSharedMenu" class="sidebar-nav" aria-label="Páginas de Credevip"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="cerrarMenuMovil()"></div>
 
-        <a class="nav-item" data-page="vip100" href="#vip100" onclick="event.preventDefault(); filtrarDesdeMenu('COBRADO');">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-            </svg>
-            <span>Clientes %100</span>
-        </a>
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" title="Alternar menú" onclick="toggleMenu()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="brand">
+                    <span>Credevip</span>
+                    <span class="brand-badge">Gestor de Menú</span>
+                </div>
+            </div>
+        </header>
 
-        <a class="nav-item" data-page="empleados" href="#empleados" onclick="event.preventDefault(); abrirModalGestionEmpleados();">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Empleados</span>
-        </a>
+        <div class="wrapper">
+            <div class="grid-2">
+                <!-- FORMULARIO PARA AGREGAR PÁGINA -->
+                <section class="panel">
+                    <h2 class="panel-title">Agregar Página al Menú</h2>
+                    <p class="panel-subtitle">Se reflejará automáticamente en el menú de index.html y menu.html.</p>
 
-        <a class="nav-item" data-page="exportar" href="#exportar" onclick="event.preventDefault(); exportarCSV();">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Exportar CSV</span>
-        </a>
-    </nav>
+                    <form id="pageForm">
+                        <div class="form-group">
+                            <label for="pageName">Nombre *</label>
+                            <input type="text" id="pageName" placeholder="Ej: Premios" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pageRedirect">Redirección (URL o archivo) *</label>
+                            <input type="text" id="pageRedirect" placeholder="Ej: index.html o https://..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pageIconSvg">Ícono (SVG) *</label>
+                            <div class="icon-presets" id="iconPresets">
+                                <button type="button" class="icon-preset-btn active" title="Panel" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                                </button>
+                                <button type="button" class="icon-preset-btn" title="Premio / Medalla" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg>
+                                </button>
+                                <button type="button" class="icon-preset-btn" title="Usuarios" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </button>
+                                <button type="button" class="icon-preset-btn" title="Enlace / Web" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                </button>
+                                <button type="button" class="icon-preset-btn" title="Documento" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </button>
+                                <button type="button" class="icon-preset-btn" title="Ajustes" data-svg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>' onclick="elegirPresetSvg(this)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                </button>
+                            </div>
+                            <textarea id="pageIconSvg" rows="3" placeholder='<svg viewBox="0 0 24 24">...</svg>' required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Agregar al Menú</button>
+                    </form>
+                </section>
+
+                <!-- LISTA DE PÁGINAS PARA ELIMINAR -->
+                <section class="panel">
+                    <h2 class="panel-title">Páginas del Menú</h2>
+                    <p class="panel-subtitle">Elimina las páginas que no necesites.</p>
+
+                    <div id="pagesList" class="pages-list"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const MENU_STORAGE_KEY = 'credevip_menu_pages_v1';
+
+    const DEFAULT_PAGES = [
+        {
+            id: 'pg-inicio',
+            nombre: 'Inicio',
+            redireccion: 'index.html',
+            icono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>'
+        },
+        {
+            id: 'pg-menu',
+            nombre: 'Gestionar Menú',
+            redireccion: 'menu.html',
+            icono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>'
+        }
+    ];
+
+    let menuPages = JSON.parse(localStorage.getItem(MENU_STORAGE_KEY));
+    if (!Array.isArray(menuPages)) {
+        menuPages = [...DEFAULT_PAGES];
+        localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuPages));
+    }
+
+    const pageForm = document.getElementById('pageForm');
+    const pageIconSvgInput = document.getElementById('pageIconSvg');
+    const pagesListEl = document.getElementById('pagesList');
+
+    // Cargar ícono inicial por defecto en textarea
+    const firstPreset = document.querySelector('.icon-preset-btn');
+    if (firstPreset) {
+        pageIconSvgInput.value = firstPreset.getAttribute('data-svg');
+    }
+
+    function elegirPresetSvg(btn) {
+        document.querySelectorAll('.icon-preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pageIconSvgInput.value = btn.getAttribute('data-svg');
+    }
+
+    function prepararSvg(svgStr) {
+        const limpio = (svgStr || '').trim();
+        if (!limpio.toLowerCase().includes('<svg')) {
+            return '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>';
+        }
+        return limpio.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+            if (/class=/i.test(attrs)) {
+                return `<svg${attrs.replace(/class=(["'])(.*?)\1/i, 'class=$1$2 nav-icon$1')}>`;
+            }
+            return `<svg class="nav-icon"${attrs}>`;
+        });
+    }
+
+    function renderMenuCompartido() {
+        const navMount = document.getElementById('credevipSharedMenu');
+        const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+        navMount.innerHTML = menuPages.map(pg => {
+            const hrefLimpio = pg.redireccion.trim();
+            const esExterna = /^https?:\/\//i.test(hrefLimpio);
+            const targetAttr = esExterna ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const archivoDestino = hrefLimpio.split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+            const isActive = !esExterna && archivoDestino === currentFile ? ' active' : '';
+
+            return `
+                <a class="nav-item${isActive}" href="${hrefLimpio}"${targetAttr}>
+                    ${prepararSvg(pg.icono)}
+                    <span>${pg.nombre}</span>
+                </a>
+            `;
+        }).join('');
+    }
+
+    function renderListaGestion() {
+        if (menuPages.length === 0) {
+            pagesListEl.innerHTML = `<div class="empty-state">No hay páginas en el menú. Agrega una desde el formulario.</div>`;
+            return;
+        }
+
+        pagesListEl.innerHTML = menuPages.map(pg => {
+            const idEsc = String(pg.id).replace(/'/g, "\\'");
+            return `
+                <div class="page-row">
+                    <div class="page-left">
+                        <div class="page-icon-box">${prepararSvg(pg.icono)}</div>
+                        <div class="page-info">
+                            <div class="page-name">${pg.nombre}</div>
+                            <div class="page-url">${pg.redireccion}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-delete" onclick="eliminarPagina('${idEsc}')">Eliminar</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function guardarYRefrescar() {
+        localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuPages));
+        renderMenuCompartido();
+        renderListaGestion();
+    }
+
+    pageForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('pageName').value.trim();
+        const redireccion = document.getElementById('pageRedirect').value.trim();
+        const icono = pageIconSvgInput.value.trim();
+
+        if (!nombre || !redireccion || !icono) return;
+
+        menuPages.push({
+            id: 'pg-' + Date.now(),
+            nombre,
+            redireccion,
+            icono
+        });
+
+        guardarYRefrescar();
+        document.getElementById('pageName').value = '';
+        document.getElementById('pageRedirect').value = '';
+        document.getElementById('pageName').focus();
+    });
+
+    function eliminarPagina(id) {
+        menuPages = menuPages.filter(pg => pg.id !== id);
+        guardarYRefrescar();
+    }
+
+    function toggleMenu() {
+        if (window.innerWidth <= 960) {
+            document.body.classList.toggle('mobile-sidebar-open');
+        } else {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    }
+
+    function cerrarMenuMovil() {
+        document.body.classList.remove('mobile-sidebar-open');
+    }
+
+    // Sincronizar entre pestañas abiertas (index.html y menu.html)
+    window.addEventListener('storage', (e) => {
+        if (e.key === MENU_STORAGE_KEY) {
+            menuPages = JSON.parse(e.newValue) || [];
+            renderMenuCompartido();
+            renderListaGestion();
+        }
+    });
+
+    renderMenuCompartido();
+    renderListaGestion();
+</script>
+
 </body>
 </html>
