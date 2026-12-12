@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinanDesk | Originación de Préstamos & Control de Turnos</title>
+    <title>Credevip | Gestión de Préstamos y Turnos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,13 +19,15 @@
             --success: #059669;
             --success-bg: #ecfdf5;
             --success-border: #a7f3d0;
+            --vip100: #047857;
+            --vip100-bg: #d1fae5;
+            --vip100-border: #6ee7b7;
             --warning: #d97706;
             --warning-bg: #fffbeb;
             --warning-border: #fde68a;
             --danger: #dc2626;
             --danger-bg: #fef2f2;
             --danger-border: #fecaca;
-            --whatsapp: #16a34a;
             --text-main: #0f172a;
             --text-secondary: #475569;
             --text-muted: #64748b;
@@ -66,18 +68,19 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 700;
-            font-size: 1.15rem;
+            font-weight: 800;
+            font-size: 1.2rem;
             letter-spacing: -0.02em;
         }
 
         .brand-badge {
             background: var(--accent);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             padding: 3px 8px;
             border-radius: 6px;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            font-weight: 700;
         }
 
         .topbar-right {
@@ -199,7 +202,6 @@
             color: #cbd5e1;
         }
 
-        /* BARRA DE PROGRESO DE TURNO */
         .progress-track {
             width: 100%;
             height: 7px;
@@ -264,7 +266,7 @@
             margin-bottom: 16px;
         }
 
-        /* PANEL DE TURNO EMPLEADO (IZQUIERDA ARRIBA) */
+        /* PANEL DE TURNO EMPLEADO */
         .shift-panel {
             border-top: 4px solid var(--accent);
         }
@@ -276,6 +278,19 @@
 
         .select-row select {
             flex: 1;
+        }
+
+        .btn-icon-tool {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0 12px;
+            font-size: 1.05rem;
+            border-radius: 8px;
+        }
+
+        .btn-icon-tool:hover {
+            background: #e2e8f0;
         }
 
         .btn-icon-add {
@@ -497,7 +512,12 @@
         }
 
         .lead-card.aprobado {
+            border-left-color: var(--accent);
+        }
+
+        .lead-card.cobrado {
             border-left-color: var(--success);
+            background: #fcfffe;
         }
 
         .lead-card.descartado {
@@ -522,13 +542,35 @@
             flex-wrap: wrap;
         }
 
-        .lead-code {
-            font-weight: 700;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
+        .code-copy-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             background: #f1f5f9;
             padding: 3px 8px;
-            border-radius: 5px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lead-code {
+            font-weight: 800;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            letter-spacing: 0.01em;
+        }
+
+        .mini-copy-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            line-height: 1;
+        }
+
+        .mini-copy-btn:hover {
+            background: #dbeafe;
+            color: var(--accent);
         }
 
         .operator-tag {
@@ -543,6 +585,24 @@
         .lead-time {
             font-size: 0.79rem;
             color: var(--text-muted);
+        }
+
+        .badges-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .vip100-badge {
+            background: var(--vip100-bg);
+            color: var(--vip100);
+            border: 1px solid var(--vip100-border);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 99px;
+            letter-spacing: 0.03em;
         }
 
         .status-pill {
@@ -561,6 +621,12 @@
         }
 
         .status-aprobado {
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+        }
+
+        .status-cobrado {
             background: var(--success-bg);
             color: var(--success);
             border: 1px solid var(--success-border);
@@ -602,11 +668,17 @@
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+        }
+
+        .data-cell-value {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .data-cell strong {
-            font-size: 0.89rem;
+            font-size: 0.9rem;
             color: var(--text-main);
             word-break: break-all;
         }
@@ -678,11 +750,20 @@
         }
 
         .btn-approve {
-            background: var(--success);
+            background: var(--accent);
             color: white;
         }
 
         .btn-approve:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-cobrado {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-cobrado:hover {
             background: #047857;
         }
 
@@ -694,15 +775,6 @@
 
         .btn-discard:hover {
             background: #fee2e2;
-        }
-
-        .btn-wa {
-            background: var(--whatsapp);
-            color: white;
-        }
-
-        .btn-wa:hover {
-            background: #15803d;
         }
 
         .btn-copy {
@@ -718,6 +790,10 @@
         .btn-reset-status {
             background: #f1f5f9;
             color: var(--text-secondary);
+        }
+
+        .btn-reset-status:hover {
+            background: #e2e8f0;
         }
 
         .btn-delete-perm {
@@ -752,11 +828,13 @@
         .modal {
             background: white;
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
             border-radius: 14px;
             padding: 24px;
             box-shadow: var(--shadow-lg);
             border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-header {
@@ -785,11 +863,47 @@
             font-size: 0.86rem;
         }
 
+        .emp-manage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .emp-manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            border-radius: 8px;
+            gap: 8px;
+        }
+
+        .emp-manage-info strong {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .emp-manage-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-mini-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+            padding: 5px 9px;
+            font-size: 0.78rem;
+        }
+
         .modal-actions {
             display: flex;
             gap: 10px;
             justify-content: flex-end;
-            margin-top: 20px;
+            margin-top: 18px;
         }
 
         .btn-cancel {
@@ -799,13 +913,37 @@
         }
 
         .btn-confirm-approve {
-            background: var(--success);
+            background: var(--accent);
             color: white;
             padding: 10px 18px;
         }
 
         .btn-confirm-approve:hover {
-            background: #047857;
+            background: var(--accent-hover);
+        }
+
+        /* TOAST DE COPIADO */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .empty-state {
@@ -822,8 +960,8 @@
     <!-- BARRA SUPERIOR -->
     <header class="topbar">
         <div class="brand">
-            <span>FinanDesk</span>
-            <span class="brand-badge">Originación & Turnos</span>
+            <span>Credevip</span>
+            <span class="brand-badge">Préstamos & Turnos</span>
         </div>
         <div class="topbar-right">
             <div class="active-operator-pill" id="topbarShiftStatus">
@@ -840,13 +978,13 @@
             <div class="kpi-card highlight">
                 <span class="kpi-label">Capital Colocado Hoy</span>
                 <span class="kpi-value" id="kpiEnviadoHoy">$0</span>
-                <span class="kpi-sub" id="kpiCantidadHoy">0 préstamos aprobados hoy</span>
+                <span class="kpi-sub" id="kpiCantidadHoy">0 préstamos habilitados hoy</span>
             </div>
 
             <div class="kpi-card">
                 <span class="kpi-label">A Devolver (Generado Hoy)</span>
                 <span class="kpi-value" id="kpiDevolverHoy">$0</span>
-                <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta: $0</span>
+                <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta hoy: $0</span>
             </div>
 
             <!-- OBJETIVO DE HORAS DEL EMPLEADO EN TURNO -->
@@ -878,13 +1016,14 @@
                         <span>Turno & Objetivo de Horas</span>
                         <span id="shiftBadgeState" style="font-size: 0.72rem; color: var(--accent); font-weight: 700;"></span>
                     </div>
-                    <p class="panel-subtitle">Selecciona el operador activo y las horas objetivo a cumplir.</p>
+                    <p class="panel-subtitle">Selecciona el empleado de turno y las horas objetivo.</p>
 
                     <div id="shiftSetupBox">
                         <div class="form-group">
-                            <label for="employeeSelect">Empleado en Turno *</label>
+                            <label for="employeeSelect">Empleado de Turno *</label>
                             <div class="select-row">
                                 <select id="employeeSelect"></select>
+                                <button type="button" class="btn-icon-tool" title="Gestionar empleados disponibles" onclick="abrirModalGestionEmpleados()">⚙</button>
                                 <button type="button" class="btn-icon-add" title="Agregar nuevo empleado" onclick="abrirModalEmpleado()">+</button>
                             </div>
                         </div>
@@ -922,6 +1061,9 @@
 
                     <!-- VISTA CUANDO HAY UN TURNO ACTIVO -->
                     <div id="shiftActiveBox" style="display: none;">
+                        <div style="display:flex; justify-content:flex-end; margin-bottom: 10px;">
+                            <button type="button" class="btn-icon-tool" style="padding: 5px 10px; font-size: 0.8rem;" onclick="abrirModalGestionEmpleados()">⚙ Gestionar Empleados</button>
+                        </div>
                         <div class="shift-summary-box" style="background: #eff6ff; border-color: #bfdbfe;">
                             <div class="shift-row-stat">
                                 <span style="color: #1e40af;">Operador activo:</span>
@@ -954,7 +1096,7 @@
                 <!-- 2. FORMULARIO DE CARGA DE LEAD -->
                 <section class="panel">
                     <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
-                    <p class="panel-subtitle">El ticket quedará asignado al empleado en turno.</p>
+                    <p class="panel-subtitle">Registra los datos del cliente para generar su ticket.</p>
 
                     <form id="leadForm">
                         <div class="form-group">
@@ -982,7 +1124,7 @@
                             <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
                         </div>
 
-                        <button type="submit" class="btn-submit">+ Registrar Solicitud</button>
+                        <button type="submit" class="btn-submit">+ Generar Ticket</button>
                     </form>
                 </section>
             </div>
@@ -991,20 +1133,21 @@
             <main class="panel">
                 <div class="right-header">
                     <div>
-                        <h2 class="panel-title">Bandeja de Solicitudes</h2>
-                        <p class="panel-subtitle" style="margin-bottom: 0;">Evalúa, aprueba desembolsos o descarta leads.</p>
+                        <h2 class="panel-title">Bandeja de Solicitudes — Credevip</h2>
+                        <p class="panel-subtitle" style="margin-bottom: 0;">Habilita préstamos, marca cobros o descarta leads.</p>
                     </div>
 
                     <div class="tabs">
                         <button class="tab-btn active" data-filter="TODOS" onclick="cambiarFiltro('TODOS', this)">Todos</button>
                         <button class="tab-btn" data-filter="PENDIENTE" onclick="cambiarFiltro('PENDIENTE', this)">Pendientes</button>
-                        <button class="tab-btn" data-filter="APROBADO" onclick="cambiarFiltro('APROBADO', this)">Aprobados</button>
+                        <button class="tab-btn" data-filter="APROBADO" onclick="cambiarFiltro('APROBADO', this)">Habilitados</button>
+                        <button class="tab-btn" data-filter="COBRADO" onclick="cambiarFiltro('COBRADO', this)">Cobrados (%100)</button>
                         <button class="tab-btn" data-filter="DESCARTADO" onclick="cambiarFiltro('DESCARTADO', this)">Descartados</button>
                     </div>
                 </div>
 
                 <div class="toolbar">
-                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar por cliente, DNI, alias, empleado o ID...">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código AR-0078#, nombre, DNI, alias o empleado...">
                     <button type="button" class="btn-export" onclick="exportarCSV()">Exportar Excel (CSV)</button>
                 </div>
 
@@ -1013,11 +1156,11 @@
         </div>
     </div>
 
-    <!-- MODAL PARA APROBAR LEAD -->
+    <!-- MODAL PARA HABILITAR PRÉSTAMO -->
     <div class="modal-backdrop" id="approveModal">
         <div class="modal">
             <div class="modal-header">
-                <h3>Aprobar Solicitud de Préstamo</h3>
+                <h3>Habilitar Préstamo</h3>
                 <p id="modalClientInfo">Cliente: -</p>
             </div>
 
@@ -1041,7 +1184,7 @@
 
                 <div class="modal-actions">
                     <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
-                    <button type="submit" class="btn-confirm-approve">Confirmar Aprobación</button>
+                    <button type="submit" class="btn-confirm-approve">Habilitar Préstamo</button>
                 </div>
             </form>
         </div>
@@ -1052,7 +1195,7 @@
         <div class="modal">
             <div class="modal-header">
                 <h3>Agregar Empleado</h3>
-                <p>Registra un operador y su tarifa por hora trabajada.</p>
+                <p>Registra un empleado y su tarifa por hora trabajada.</p>
             </div>
 
             <form id="employeeForm">
@@ -1074,18 +1217,38 @@
         </div>
     </div>
 
+    <!-- MODAL PARA GESTIONAR EMPLEADOS DISPONIBLES -->
+    <div class="modal-backdrop" id="manageEmployeesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Gestionar Empleados Disponibles</h3>
+                <p>Consulta o elimina empleados de la lista de turno.</p>
+            </div>
+
+            <div id="manageEmployeesList" class="emp-manage-list"></div>
+
+            <div class="modal-actions" style="justify-content: space-between;">
+                <button type="button" class="btn-copy" onclick="cerrarModalGestionEmpleados(); abrirModalEmpleado();">+ Nuevo Empleado</button>
+                <button type="button" class="btn-cancel" onclick="cerrarModalGestionEmpleados()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="copyToast">Copiado al portapapeles</div>
+
 <script>
     // ==========================================
-    // DATOS Y ALMACENAMIENTO LOCAL
+    // ESTADO Y ALMACENAMIENTO LOCAL (CREDEVIP)
     // ==========================================
-    let leads = JSON.parse(localStorage.getItem('finandesk_leads_v1')) || [];
-    let empleados = JSON.parse(localStorage.getItem('finandesk_empleados_v1')) || [
+    let leads = JSON.parse(localStorage.getItem('credevip_leads_v1')) || [];
+    let empleados = JSON.parse(localStorage.getItem('credevip_empleados_v1')) || [
         { id: 'EMP-1', nombre: 'Operador Principal', tarifaHora: 4000 }
     ];
-    let turnoActivo = JSON.parse(localStorage.getItem('finandesk_turno_activo_v1')) || null;
-    let historialTurnos = JSON.parse(localStorage.getItem('finandesk_turnos_hist_v1')) || [];
+    let turnoActivo = JSON.parse(localStorage.getItem('credevip_turno_activo_v1')) || null;
+    let historialTurnos = JSON.parse(localStorage.getItem('credevip_turnos_hist_v1')) || [];
     let filtroActual = 'TODOS';
     let shiftTimerInterval = null;
+    let toastTimeout = null;
 
     // Referencias DOM
     const leadForm = document.getElementById('leadForm');
@@ -1095,13 +1258,14 @@
     const approveForm = document.getElementById('approveForm');
     const employeeModal = document.getElementById('employeeModal');
     const employeeForm = document.getElementById('employeeForm');
+    const manageEmployeesModal = document.getElementById('manageEmployeesModal');
     const employeeSelect = document.getElementById('employeeSelect');
     const targetHoursInput = document.getElementById('targetHoursInput');
     const montoEnviadoInput = document.getElementById('montoEnviado');
     const montoDevolverInput = document.getElementById('montoDevolver');
 
     // ==========================================
-    // UTILIDADES DE FECHA Y MONEDA
+    // UTILIDADES
     // ==========================================
     function obtenerFechaHoyISO() {
         const hoy = new Date();
@@ -1123,16 +1287,35 @@
         }).format(valor || 0);
     }
 
+    function mostrarToast(mensaje = 'Copiado al portapapeles') {
+        const toast = document.getElementById('copyToast');
+        toast.textContent = mensaje;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 1800);
+    }
+
+    function copiarTextoRapido(texto, etiqueta = 'Dato') {
+        navigator.clipboard.writeText(texto).then(() => {
+            mostrarToast(`${etiqueta} copiado: ${texto}`);
+        });
+    }
+
     // ==========================================
-    // GESTIÓN DE EMPLEADOS Y TURNOS
+    // EMPLEADOS Y TURNOS
     // ==========================================
     function renderSelectEmpleados(seleccionarId = null) {
-        employeeSelect.innerHTML = empleados.map(emp =>
-            `<option value="${emp.id}">${emp.nombre} (${formatearMoneda(emp.tarifaHora)}/h)</option>`
-        ).join('');
-
-        if (seleccionarId) {
-            employeeSelect.value = seleccionarId;
+        if (empleados.length === 0) {
+            employeeSelect.innerHTML = `<option value="">Sin empleados disponibles</option>`;
+        } else {
+            employeeSelect.innerHTML = empleados.map(emp =>
+                `<option value="${emp.id}">${emp.nombre} (${formatearMoneda(emp.tarifaHora)}/h)</option>`
+            ).join('');
+            if (seleccionarId) {
+                employeeSelect.value = seleccionarId;
+            }
         }
         actualizarPreviewTurno();
     }
@@ -1163,7 +1346,7 @@
 
         if (!turnoActivo) {
             document.getElementById('kpiObjetivoHoras').textContent = `0h / ${horas}h`;
-            document.getElementById('kpiHorasRestantes').textContent = emp ? `Listo para iniciar (${emp.nombre})` : 'Sin empleado';
+            document.getElementById('kpiHorasRestantes').textContent = emp ? `Listo para iniciar (${emp.nombre})` : 'Agrega un empleado';
             document.getElementById('kpiPagoTurno').textContent = formatearMoneda(totalPagar);
             document.getElementById('kpiTarifaInfo').textContent = `Tarifa: ${formatearMoneda(tarifa)}/h × ${horas}h`;
         }
@@ -1192,7 +1375,7 @@
             inicioHoraStr: ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
         };
 
-        localStorage.setItem('finandesk_turno_activo_v1', JSON.stringify(turnoActivo));
+        localStorage.setItem('credevip_turno_activo_v1', JSON.stringify(turnoActivo));
         actualizarInterfazTurno();
     }
 
@@ -1215,10 +1398,10 @@
             finTimestamp: Date.now(),
             horasReales
         });
-        localStorage.setItem('finandesk_turnos_hist_v1', JSON.stringify(historialTurnos));
+        localStorage.setItem('credevip_turnos_hist_v1', JSON.stringify(historialTurnos));
 
         turnoActivo = null;
-        localStorage.removeItem('finandesk_turno_activo_v1');
+        localStorage.removeItem('credevip_turno_activo_v1');
         if (shiftTimerInterval) clearInterval(shiftTimerInterval);
         actualizarInterfazTurno();
     }
@@ -1323,37 +1506,88 @@
         };
 
         empleados.push(nuevoEmp);
-        localStorage.setItem('finandesk_empleados_v1', JSON.stringify(empleados));
+        localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
         renderSelectEmpleados(nuevoEmp.id);
         cerrarModalEmpleado();
     });
 
+    // Modal gestionar empleados disponibles
+    function abrirModalGestionEmpleados() {
+        renderListaGestionEmpleados();
+        manageEmployeesModal.classList.add('open');
+    }
+
+    function cerrarModalGestionEmpleados() {
+        manageEmployeesModal.classList.remove('open');
+    }
+
+    function renderListaGestionEmpleados() {
+        const listEl = document.getElementById('manageEmployeesList');
+        if (empleados.length === 0) {
+            listEl.innerHTML = `<div class="empty-state" style="padding: 20px;">No hay empleados cargados.</div>`;
+            return;
+        }
+
+        listEl.innerHTML = empleados.map(emp => `
+            <div class="emp-manage-item">
+                <div class="emp-manage-info">
+                    <strong>${emp.nombre}</strong>
+                    <span>Pago por hora: ${formatearMoneda(emp.tarifaHora)}</span>
+                </div>
+                <button type="button" class="btn-mini-danger" onclick="eliminarEmpleado('${emp.id}')">Quitar</button>
+            </div>
+        `).join('');
+    }
+
+    function eliminarEmpleado(id) {
+        if (turnoActivo && turnoActivo.empleadoId === id) {
+            alert('No puedes eliminar al empleado que tiene un turno activo.');
+            return;
+        }
+        empleados = empleados.filter(e => e.id !== id);
+        localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
+        renderSelectEmpleados();
+        renderListaGestionEmpleados();
+    }
+
     // ==========================================
-    // GESTIÓN DE SOLICITUDES / LEADS
+    // CÓDIGO CORRELATIVO AR-0078# Y LEADS
     // ==========================================
     function guardarDatos() {
-        localStorage.setItem('finandesk_leads_v1', JSON.stringify(leads));
+        localStorage.setItem('credevip_leads_v1', JSON.stringify(leads));
         actualizarKPIs();
     }
 
-    function generarCodigoLead() {
-        if (leads.length === 0) return 'SOL-0001';
-        const max = leads.reduce((acc, item) => {
-            const num = parseInt(item.id.replace('SOL-', ''), 10);
+    function generarCodigoTicket() {
+        // Comienza en AR-0078# y continúa correlativamente
+        const baseInicial = 78;
+        if (leads.length === 0) {
+            return `AR-${String(baseInicial).padStart(4, '0')}#`;
+        }
+        const maxNum = leads.reduce((acc, item) => {
+            const match = String(item.id || '').match(/^AR-(\d+)#?$/i);
+            if (!match) return acc;
+            const num = parseInt(match[1], 10);
             return num > acc ? num : acc;
-        }, 0);
-        return 'SOL-' + String(max + 1).padStart(4, '0');
+        }, baseInicial - 1);
+
+        const siguiente = Math.max(baseInicial, maxNum + 1);
+        return `AR-${String(siguiente).padStart(4, '0')}#`;
     }
 
     function actualizarKPIs() {
         const hoyISO = obtenerFechaHoyISO();
-        const aprobadosHoy = leads.filter(l => l.estado === 'APROBADO' && l.fechaAprobacionISO === hoyISO);
-        const totalEnviadoHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoEnviado || 0), 0);
-        const totalDevolverHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoDevolver || 0), 0);
+        // Cuentan como colocados/habilitados hoy tanto los APROBADOS como los COBRADOS aprobados hoy
+        const habilitadosHoy = leads.filter(l =>
+            (l.estado === 'APROBADO' || l.estado === 'COBRADO') &&
+            l.fechaAprobacionISO === hoyISO
+        );
+        const totalEnviadoHoy = habilitadosHoy.reduce((sum, l) => sum + Number(l.montoEnviado || 0), 0);
+        const totalDevolverHoy = habilitadosHoy.reduce((sum, l) => sum + Number(l.montoDevolver || 0), 0);
         const gananciaHoy = totalDevolverHoy - totalEnviadoHoy;
 
         document.getElementById('kpiEnviadoHoy').textContent = formatearMoneda(totalEnviadoHoy);
-        document.getElementById('kpiCantidadHoy').textContent = `${aprobadosHoy.length} ${aprobadosHoy.length === 1 ? 'préstamo aprobado' : 'préstamos aprobados'} hoy`;
+        document.getElementById('kpiCantidadHoy').textContent = `${habilitadosHoy.length} ${habilitadosHoy.length === 1 ? 'préstamo habilitado' : 'préstamos habilitados'} hoy`;
         document.getElementById('kpiDevolverHoy').textContent = formatearMoneda(totalDevolverHoy);
         document.getElementById('kpiGananciaHoySub').textContent = `Ganancia neta hoy: ${formatearMoneda(gananciaHoy)}`;
     }
@@ -1368,7 +1602,7 @@
 
         const ahora = new Date();
         const nuevoLead = {
-            id: generarCodigoLead(),
+            id: generarCodigoTicket(),
             whatsapp: document.getElementById('whatsapp').value.trim(),
             nombre: document.getElementById('nombre').value.trim(),
             dni: document.getElementById('dni').value.trim(),
@@ -1393,6 +1627,7 @@
         document.getElementById('whatsapp').focus();
     });
 
+    // Habilitar Préstamo (antes Aprobar LEAD)
     function abrirModalAprobar(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -1434,10 +1669,10 @@
             if (l.id === id) {
                 return {
                     ...l,
-                    estado: 'APROBADO',
+                    estado: l.estado === 'COBRADO' ? 'COBRADO' : 'APROBADO',
                     montoEnviado: enviado,
                     montoDevolver: devolver,
-                    fechaAprobacionISO: obtenerFechaHoyISO(),
+                    fechaAprobacionISO: l.fechaAprobacionISO || obtenerFechaHoyISO(),
                     motivoDescarte: null
                 };
             }
@@ -1449,11 +1684,27 @@
         cerrarModal();
     });
 
+    // Marcar como COBRADO -> Cliente %100
+    function marcarCobrado(id) {
+        leads = leads.map(l => {
+            if (l.id === id) {
+                return {
+                    ...l,
+                    estado: 'COBRADO'
+                };
+            }
+            return l;
+        });
+        guardarDatos();
+        renderLeads();
+        mostrarToast('Marcado como COBRADO — Cliente %100');
+    }
+
     function descartarLead(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
 
-        const motivo = prompt(`Descartar solicitud de ${lead.nombre}.\nMotivo (opcional):`);
+        const motivo = prompt(`Descartar solicitud de ${lead.nombre} (${lead.id}).\nMotivo (opcional):`);
         if (motivo === null) return;
 
         leads = leads.map(l => {
@@ -1493,7 +1744,7 @@
     }
 
     function eliminarDefinitivo(id) {
-        if (confirm(`¿Eliminar permanentemente el registro ${id}?`)) {
+        if (confirm(`¿Eliminar permanentemente el ticket ${id}?`)) {
             leads = leads.filter(l => l.id !== id);
             guardarDatos();
             renderLeads();
@@ -1504,30 +1755,21 @@
         const l = leads.find(item => item.id === id);
         if (!l) return;
 
-        let texto = `📋 *Solicitud ${l.id}* (${l.estado})\n` +
-                    `👤 *Cliente:* ${l.nombre}\n` +
-                    `🪪 *DNI:* ${l.dni}\n` +
-                    `📱 *WhatsApp:* ${l.whatsapp}\n` +
-                    `💳 *Alias:* ${l.alias}`;
+        let texto = `Credevip — Ticket ${l.id}\n` +
+                    `Estado: ${l.estado}${l.estado === 'COBRADO' ? ' (Cliente %100)' : ''}\n` +
+                    `Cliente: ${l.nombre}\n` +
+                    `DNI: ${l.dni}\n` +
+                    `WhatsApp: ${l.whatsapp}\n` +
+                    `Alias: ${l.alias}`;
 
-        if (l.estado === 'APROBADO') {
-            texto += `\n\n✅ *PRÉSTAMO APROBADO*\n` +
-                     `💸 *Enviado:* ${formatearMoneda(l.montoEnviado)}\n` +
-                     `💰 *A devolver:* ${formatearMoneda(l.montoDevolver)}`;
+        if (l.montoEnviado !== null && l.montoDevolver !== null) {
+            texto += `\nMonto Enviado: ${formatearMoneda(l.montoEnviado)}\n` +
+                     `Monto a Devolver: ${formatearMoneda(l.montoDevolver)}`;
         }
 
         navigator.clipboard.writeText(texto).then(() => {
-            alert('Ficha copiada al portapapeles.');
+            mostrarToast(`Ficha ${l.id} copiada`);
         });
-    }
-
-    function linkWhatsApp(l) {
-        const tel = l.whatsapp.replace(/\D/g, '');
-        let msg = `Hola ${l.nombre}, te escribimos respecto a tu solicitud de préstamo (${l.id}).`;
-        if (l.estado === 'APROBADO') {
-            msg = `Hola ${l.nombre}, ¡tu préstamo (${l.id}) fue aprobado! Te transferimos ${formatearMoneda(l.montoEnviado)} al alias ${l.alias}. El monto total a devolver es ${formatearMoneda(l.montoDevolver)}.`;
-        }
-        return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
     }
 
     function cambiarFiltro(nuevoFiltro, btn) {
@@ -1535,6 +1777,13 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderLeads();
+    }
+
+    function etiquetaEstado(estado) {
+        if (estado === 'APROBADO') return 'Habilitado';
+        if (estado === 'COBRADO') return 'Cobrado';
+        if (estado === 'DESCARTADO') return 'Descartado';
+        return 'Pendiente';
     }
 
     function renderLeads() {
@@ -1555,24 +1804,34 @@
         if (filtrados.length === 0) {
             leadsContainer.innerHTML = `
                 <div class="empty-state">
-                    No se encontraron solicitudes en esta vista.
+                    No se encontraron tickets en esta vista.
                 </div>`;
             return;
         }
 
         leadsContainer.innerHTML = filtrados.map(l => {
             const claseEstado = l.estado.toLowerCase();
-            const ganancia = l.estado === 'APROBADO' ? (l.montoDevolver - l.montoEnviado) : 0;
+            const tieneMontos = l.estado === 'APROBADO' || l.estado === 'COBRADO';
+            const ganancia = tieneMontos ? (Number(l.montoDevolver || 0) - Number(l.montoEnviado || 0)) : 0;
+            const idEscapado = String(l.id).replace(/'/g, "\\'");
+            const dniEscapado = String(l.dni).replace(/'/g, "\\'");
 
             return `
             <article class="lead-card ${claseEstado}">
                 <div class="lead-top">
                     <div class="lead-meta">
-                        <span class="lead-code">${l.id}</span>
-                        ${l.operador ? `<span class="operator-tag">Atendió: ${l.operador}</span>` : ''}
+                        <div class="code-copy-group">
+                            <span class="lead-code">${l.id}</span>
+                            <button type="button" class="mini-copy-btn" title="Copiar código de ticket" onclick="copiarTextoRapido('${idEscapado}', 'Ticket')">📋</button>
+                        </div>
+                        ${l.operador ? `<span class="operator-tag">Turno: ${l.operador}</span>` : ''}
                         <span class="lead-time">${l.fechaCreacion}</span>
                     </div>
-                    <span class="status-pill status-${claseEstado}">${l.estado}</span>
+
+                    <div class="badges-right">
+                        ${l.estado === 'COBRADO' ? `<span class="vip100-badge">CLIENTE %100</span>` : ''}
+                        <span class="status-pill status-${claseEstado}">${etiquetaEstado(l.estado)}</span>
+                    </div>
                 </div>
 
                 <div class="client-title">${l.nombre}</div>
@@ -1580,19 +1839,26 @@
                 <div class="data-grid">
                     <div class="data-cell">
                         <span>WhatsApp</span>
-                        <strong>${l.whatsapp}</strong>
+                        <div class="data-cell-value">
+                            <strong>${l.whatsapp}</strong>
+                        </div>
                     </div>
                     <div class="data-cell">
                         <span>DNI</span>
-                        <strong>${l.dni}</strong>
+                        <div class="data-cell-value">
+                            <strong>${l.dni}</strong>
+                            <button type="button" class="mini-copy-btn" title="Copiar DNI" onclick="copiarTextoRapido('${dniEscapado}', 'DNI')">📋</button>
+                        </div>
                     </div>
                     <div class="data-cell">
                         <span>Alias / CBU</span>
-                        <strong>${l.alias}</strong>
+                        <div class="data-cell-value">
+                            <strong>${l.alias}</strong>
+                        </div>
                     </div>
                 </div>
 
-                ${l.estado === 'APROBADO' ? `
+                ${tieneMontos ? `
                     <div class="loan-box">
                         <div class="loan-metric">
                             <span>Monto Enviado</span>
@@ -1617,32 +1883,43 @@
 
                 <div class="actions-bar">
                     ${l.estado === 'PENDIENTE' ? `
-                        <button type="button" class="btn-action btn-approve" onclick="abrirModalAprobar('${l.id}')">
-                            ✓ Aprobar LEAD
+                        <button type="button" class="btn-action btn-approve" onclick="abrirModalAprobar('${idEscapado}')">
+                            Habilitar Préstamo
                         </button>
-                        <button type="button" class="btn-action btn-discard" onclick="descartarLead('${l.id}')">
-                            ✕ Descartar LEAD
+                        <button type="button" class="btn-action btn-discard" onclick="descartarLead('${idEscapado}')">
+                            Descartar LEAD
                         </button>
-                    ` : `
-                        ${l.estado === 'APROBADO' ? `
-                            <button type="button" class="btn-action btn-reset-status" onclick="abrirModalAprobar('${l.id}')">
-                                Editar Montos
-                            </button>
-                        ` : ''}
-                        <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${l.id}')">
+                    ` : ''}
+
+                    ${l.estado === 'APROBADO' ? `
+                        <button type="button" class="btn-action btn-cobrado" onclick="marcarCobrado('${idEscapado}')">
+                            ✓ Cobrado
+                        </button>
+                        <button type="button" class="btn-action btn-reset-status" onclick="abrirModalAprobar('${idEscapado}')">
+                            Editar Montos
+                        </button>
+                        <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${idEscapado}')">
                             Volver a Pendiente
                         </button>
-                    `}
+                    ` : ''}
 
-                    <a href="${linkWhatsApp(l)}" target="_blank" class="btn-action btn-wa">
-                        WhatsApp
-                    </a>
+                    ${l.estado === 'COBRADO' ? `
+                        <button type="button" class="btn-action btn-reset-status" onclick="abrirModalAprobar('${idEscapado}')">
+                            Editar Montos
+                        </button>
+                    ` : ''}
 
-                    <button type="button" class="btn-action btn-copy" onclick="copiarFicha('${l.id}')">
-                        Copiar Datos
+                    ${l.estado === 'DESCARTADO' ? `
+                        <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${idEscapado}')">
+                            Volver a Pendiente
+                        </button>
+                    ` : ''}
+
+                    <button type="button" class="btn-action btn-copy" onclick="copiarFicha('${idEscapado}')">
+                        Copiar Ficha
                     </button>
 
-                    <button type="button" class="btn-action btn-delete-perm" title="Eliminar registro" onclick="eliminarDefinitivo('${l.id}')">
+                    <button type="button" class="btn-action btn-delete-perm" title="Eliminar registro" onclick="eliminarDefinitivo('${idEscapado}')">
                         🗑
                     </button>
                 </div>
@@ -1659,12 +1936,13 @@
             return;
         }
 
-        const headers = ['ID', 'Fecha', 'Operador', 'Estado', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
+        const headers = ['Ticket', 'Fecha', 'Empleado Turno', 'Estado', 'Clasificacion', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
         const rows = leads.map(l => [
-            l.id,
+            `"${l.id}"`,
             `"${l.fechaCreacion}"`,
             `"${(l.operador || '').replace(/"/g, '""')}"`,
-            l.estado,
+            etiquetaEstado(l.estado),
+            l.estado === 'COBRADO' ? 'Cliente %100' : '-',
             `"${l.nombre.replace(/"/g, '""')}"`,
             `"${l.dni}"`,
             `"${l.whatsapp}"`,
@@ -1679,7 +1957,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `prestamos_turnos_${obtenerFechaHoyISO()}.csv`;
+        a.download = `credevip_tickets_${obtenerFechaHoyISO()}.csv`;
         a.click();
         URL.revokeObjectURL(url);
     }
@@ -1688,6 +1966,7 @@
         if (e.key === 'Escape') {
             cerrarModal();
             cerrarModalEmpleado();
+            cerrarModalGestionEmpleados();
         }
     });
 
