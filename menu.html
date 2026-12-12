@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Credevip — Configuración de Menú</title>
+</head>
+<body>
+    <!--
+      Define aquí los ítems del menú lateral de Credevip.
+      Cada <a class="nav-item" data-page="..." href="..."> contiene un <svg> y un <span>.
+    -->
+    <nav id="credevip-menu-source" aria-label="Navegación Credevip">
+        <a class="nav-item active" data-page="dashboard" href="index.html">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            <span>Tickets y Turnos</span>
+        </a>
+
+        <a class="nav-item" data-page="morosos" href="#morosos" onclick="event.preventDefault(); filtrarDesdeMenu('MOROSO');">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Morosos</span>
+        </a>
+
+        <a class="nav-item" data-page="vip100" href="#vip100" onclick="event.preventDefault(); filtrarDesdeMenu('COBRADO');">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Clientes %100</span>
+        </a>
+
+        <a class="nav-item" data-page="empleados" href="#empleados" onclick="event.preventDefault(); abrirModalGestionEmpleados();">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Empleados</span>
+        </a>
+
+        <a class="nav-item" data-page="exportar" href="#exportar" onclick="event.preventDefault(); exportarCSV();">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Exportar CSV</span>
+        </a>
+    </nav>
+</body>
+</html>
