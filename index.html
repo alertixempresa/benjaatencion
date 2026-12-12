@@ -3,92 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestor de Tickets de Clientes</title>
+    <title>FinanDesk | Gestión de Solicitudes de Préstamos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --whatsapp: #16a34a;
-            --whatsapp-hover: #15803d;
+            --bg: #f4f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --warning-border: #fde68a;
             --danger: #dc2626;
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --whatsapp: #16a34a;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
             --border: #e2e8f0;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text);
-            padding: 20px;
+            color: var(--text-main);
             min-height: 100vh;
+            padding-bottom: 40px;
         }
 
-        .container {
-            max-width: 1200px;
+        /* HEADER / TOPBAR */
+        .topbar {
+            background: var(--primary);
+            color: white;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-badge {
+            background: var(--accent);
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .today-date {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .wrapper {
+            max-width: 1320px;
             margin: 0 auto;
+            padding: 24px 20px 0;
+        }
+
+        /* KPI BAR SUPERIOR */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 960px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card.highlight {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border: none;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-card.highlight .kpi-label {
+            color: #94a3b8;
+        }
+
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        .kpi-card.highlight .kpi-value {
+            color: #34d399;
+        }
+
+        .kpi-sub {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .kpi-card.highlight .kpi-sub {
+            color: #cbd5e1;
+        }
+
+        /* LAYOUT 2 COLUMNAS */
+        .main-grid {
             display: grid;
             grid-template-columns: 380px 1fr;
             gap: 24px;
             align-items: start;
         }
 
-        @media (max-width: 850px) {
-            .container {
+        @media (max-width: 920px) {
+            .main-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         .panel {
-            background: var(--card);
-            border-radius: 12px;
+            background: var(--surface);
+            border-radius: 14px;
             padding: 24px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
             border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
         }
 
-        h2 {
-            font-size: 1.25rem;
-            margin-bottom: 18px;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-main);
         }
 
+        .panel-subtitle {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* FORMULARIO */
         .form-group {
             margin-bottom: 15px;
         }
 
         label {
             display: block;
-            font-size: 0.875rem;
+            font-size: 0.82rem;
             font-weight: 600;
             margin-bottom: 6px;
-            color: var(--text);
+            color: var(--text-secondary);
         }
 
         input, textarea {
             width: 100%;
-            padding: 10px 12px;
+            padding: 10px 13px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            font-size: 0.95rem;
-            transition: border-color 0.2s;
+            font-size: 0.92rem;
+            color: var(--text-main);
+            background: var(--surface-alt);
+            transition: all 0.15s ease;
         }
 
         input:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         button {
@@ -96,23 +231,62 @@
             border: none;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
+            font-size: 0.88rem;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
 
-        .btn-primary {
+        .btn-submit {
             width: 100%;
-            background: var(--primary);
+            background: var(--accent);
             color: white;
             padding: 12px;
+            font-size: 0.94rem;
             margin-top: 6px;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
         }
 
-        .btn-primary:hover {
-            background: var(--primary-hover);
+        .btn-submit:hover {
+            background: var(--accent-hover);
         }
 
-        /* Panel Derecho */
+        /* PANEL DERECHO: FILTROS Y BUSCADOR */
+        .right-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: var(--surface-alt);
+            padding: 4px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            border-radius: 6px;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
         .toolbar {
             display: flex;
             gap: 10px;
@@ -120,109 +294,233 @@
             flex-wrap: wrap;
         }
 
-        .search-input {
+        .search-box {
             flex: 1;
-            min-width: 200px;
+            min-width: 220px;
+            background: white;
         }
 
-        .btn-secondary {
+        .btn-export {
+            background: var(--surface-alt);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            font-size: 0.83rem;
+        }
+
+        .btn-export:hover {
             background: #e2e8f0;
-            color: var(--text);
-            padding: 10px 14px;
-            font-size: 0.85rem;
         }
 
-        .btn-secondary:hover {
-            background: #cbd5e1;
-        }
-
-        .tickets-list {
+        /* TARJETAS DE SOLICITUD / LEAD */
+        .leads-list {
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
-        .ticket-card {
+        .lead-card {
+            background: white;
             border: 1px solid var(--border);
-            border-left: 5px solid var(--primary);
+            border-left: 4px solid var(--warning);
             border-radius: 10px;
-            padding: 16px;
+            padding: 18px;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .lead-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .lead-card.aprobado {
+            border-left-color: var(--success);
+        }
+
+        .lead-card.descartado {
+            border-left-color: var(--danger);
             background: #fafafa;
-            transition: transform 0.15s;
+            opacity: 0.78;
         }
 
-        .ticket-card.resuelto {
-            border-left-color: var(--whatsapp);
-            opacity: 0.8;
-        }
-
-        .ticket-header {
+        .lead-top {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             margin-bottom: 10px;
             gap: 10px;
-        }
-
-        .ticket-id {
-            background: #dbeafe;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.8rem;
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .ticket-date {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .client-name {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .client-details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 8px;
-            font-size: 0.9rem;
-            background: white;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            margin-bottom: 12px;
-        }
-
-        .detail-item span {
-            color: var(--muted);
-            font-size: 0.8rem;
-            display: block;
-        }
-
-        .ticket-note {
-            font-size: 0.88rem;
-            color: #475569;
-            margin-bottom: 12px;
-            font-style: italic;
-        }
-
-        .ticket-actions {
-            display: flex;
-            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.82rem;
-            border-radius: 6px;
-            text-decoration: none;
-            display: inline-flex;
+        .lead-meta {
+            display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 8px;
+        }
+
+        .lead-code {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .lead-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .status-pendiente {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid var(--warning-border);
+        }
+
+        .status-aprobado {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+
+        .status-descartado {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .client-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .data-cell span {
+            display: block;
+            font-size: 0.73rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .data-cell strong {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        /* CAJA FINANCIERA CUANDO ESTA APROBADO */
+        .loan-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .loan-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loan-metric span {
+            display: block;
+            font-size: 0.74rem;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .loan-metric strong {
+            font-size: 1.02rem;
+            color: #047857;
+            font-weight: 800;
+        }
+
+        .lead-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border-left: 2px solid #cbd5e1;
+        }
+
+        .discard-reason {
+            font-size: 0.84rem;
+            color: var(--danger);
+            background: var(--danger-bg);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        /* BOTONES DE ACCION */
+        .actions-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-action {
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .btn-approve {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #047857;
+        }
+
+        .btn-discard {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .btn-discard:hover {
+            background: #fee2e2;
         }
 
         .btn-wa {
@@ -231,304 +529,662 @@
         }
 
         .btn-wa:hover {
-            background: var(--whatsapp-hover);
+            background: #15803d;
         }
 
         .btn-copy {
-            background: #e0e7ff;
-            color: #3730a3;
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
         }
 
         .btn-copy:hover {
-            background: #c7d2fe;
+            background: #dbeafe;
         }
 
-        .btn-status {
+        .btn-reset-status {
             background: #f1f5f9;
-            color: var(--text);
+            color: var(--text-secondary);
+        }
+
+        .btn-delete-perm {
+            background: transparent;
+            color: var(--text-muted);
+            margin-left: auto;
+            padding: 7px 9px;
+        }
+
+        .btn-delete-perm:hover {
+            color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        /* MODAL DE APROBACION */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
             border: 1px solid var(--border);
         }
 
-        .btn-delete {
-            background: #fee2e2;
-            color: var(--danger);
-            margin-left: auto;
+        .modal-header {
+            margin-bottom: 16px;
         }
 
-        .btn-delete:hover {
-            background: #fecaca;
+        .modal-header h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        .modal-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .summary-preview {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.86rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            padding: 10px 16px;
+        }
+
+        .btn-confirm-approve {
+            background: var(--success);
+            color: white;
+            padding: 10px 18px;
+        }
+
+        .btn-confirm-approve:hover {
+            background: #047857;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px 20px;
-            color: var(--muted);
-        }
-
-        .badge-count {
-            background: var(--primary);
-            color: white;
-            font-size: 0.8rem;
-            padding: 2px 10px;
-            border-radius: 99px;
+            padding: 48px 20px;
+            color: var(--text-muted);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- IZQUIERDA: FORMULARIO -->
-    <section class="panel">
-        <h2>Nuevo Ticket</h2>
-        <form id="ticketForm">
-            <div class="form-group">
-                <label for="whatsapp">WhatsApp *</label>
-                <input type="tel" id="whatsapp" placeholder="Ej: 5492641234567" required>
-            </div>
-
-            <div class="form-group">
-                <label for="nombre">Nombre y Apellido *</label>
-                <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
-            </div>
-
-            <div class="form-group">
-                <label for="dni">DNI *</label>
-                <input type="text" id="dni" placeholder="Ej: 35.123.456" required>
-            </div>
-
-            <div class="form-group">
-                <label for="alias">ALIAS *</label>
-                <input type="text" id="alias" placeholder="Ej: juan.perez.mp" required>
-            </div>
-
-            <div class="form-group">
-                <label for="nota">Detalle / Motivo (Opcional)</label>
-                <textarea id="nota" rows="2" placeholder="Ej: Consulta por pago o pedido #12"></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary">+ Generar Ticket</button>
-        </form>
-    </section>
-
-    <!-- DERECHA: LISTA DE TICKETS -->
-    <section class="panel">
-        <h2>
-            <span>Tickets Guardados</span>
-            <span class="badge-count" id="ticketCount">0</span>
-        </h2>
-
-        <div class="toolbar">
-            <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, DNI, alias o número de ticket...">
-            <button type="button" class="btn-secondary" onclick="exportarCSV()">Exportar Excel (CSV)</button>
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+        <div class="brand">
+            <span>FinanDesk</span>
+            <span class="brand-badge">Originación</span>
         </div>
+        <div class="today-date" id="currentDateDisplay"></div>
+    </header>
 
-        <div id="ticketsContainer" class="tickets-list">
-            <!-- Los tickets se renderizan aquí -->
+    <div class="wrapper">
+        <!-- INDICADORES DEL DÍA (ARRIBA DEL PANEL) -->
+        <section class="kpi-grid">
+            <div class="kpi-card highlight">
+                <span class="kpi-label">Capital Colocado Hoy</span>
+                <span class="kpi-value" id="kpiEnviadoHoy">$0</span>
+                <span class="kpi-sub" id="kpiCantidadHoy">0 préstamos aprobados hoy</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">A Devolver (Generado Hoy)</span>
+                <span class="kpi-value" id="kpiDevolverHoy">$0</span>
+                <span class="kpi-sub">Total pactado a cobrar</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">Ganancia Proyectada Hoy</span>
+                <span class="kpi-value" style="color: var(--success);" id="kpiGananciaHoy">$0</span>
+                <span class="kpi-sub">Interés neto generado hoy</span>
+            </div>
+
+            <div class="kpi-card">
+                <span class="kpi-label">Leads en Evaluación</span>
+                <span class="kpi-value" style="color: var(--warning);" id="kpiPendientes">0</span>
+                <span class="kpi-sub">Solicitudes pendientes de gestión</span>
+            </div>
+        </section>
+
+        <!-- GRID PRINCIPAL -->
+        <div class="main-grid">
+            <!-- IZQUIERDA: FORMULARIO DE CARGA DE LEAD -->
+            <aside class="panel">
+                <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
+                <p class="panel-subtitle">Ingresa los datos del solicitante para registrar el ticket.</p>
+
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp *</label>
+                        <input type="tel" id="whatsapp" placeholder="Ej: 5492645123456" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre y Apellido *</label>
+                        <input type="text" id="nombre" placeholder="Ej: Martín Gómez" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dni">DNI *</label>
+                        <input type="text" id="dni" placeholder="Ej: 36.450.120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alias">ALIAS / CBU *</label>
+                        <input type="text" id="alias" placeholder="Ej: martin.gomez.mp" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nota">Monto solicitado / Observaciones</label>
+                        <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">+ Registrar Solicitud</button>
+                </form>
+            </aside>
+
+            <!-- DERECHA: BANDEJA DE LEADS Y PRÉSTAMOS -->
+            <main class="panel">
+                <div class="right-header">
+                    <div>
+                        <h2 class="panel-title">Bandeja de Solicitudes</h2>
+                        <p class="panel-subtitle" style="margin-bottom: 0;">Evalúa, aprueba desembolsos o descarta leads.</p>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-filter="TODOS" onclick="cambiarFiltro('TODOS', this)">Todos</button>
+                        <button class="tab-btn" data-filter="PENDIENTE" onclick="cambiarFiltro('PENDIENTE', this)">Pendientes</button>
+                        <button class="tab-btn" data-filter="APROBADO" onclick="cambiarFiltro('APROBADO', this)">Aprobados</button>
+                        <button class="tab-btn" data-filter="DESCARTADO" onclick="cambiarFiltro('DESCARTADO', this)">Descartados</button>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar cliente por nombre, DNI, alias o ID...">
+                    <button type="button" class="btn-export" onclick="exportarCSV()">Exportar Excel (CSV)</button>
+                </div>
+
+                <div id="leadsContainer" class="leads-list"></div>
+            </main>
         </div>
-    </section>
-</div>
+    </div>
+
+    <!-- MODAL PARA APROBAR LEAD -->
+    <div class="modal-backdrop" id="approveModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Aprobar Solicitud de Préstamo</h3>
+                <p id="modalClientInfo">Cliente: -</p>
+            </div>
+
+            <form id="approveForm">
+                <input type="hidden" id="approveLeadId">
+
+                <div class="form-group">
+                    <label for="montoEnviado">Monto Enviado / Transferido ($) *</label>
+                    <input type="number" id="montoEnviado" min="1" step="any" placeholder="Ej: 100000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="montoDevolver">Monto Total a Devolver ($) *</label>
+                    <input type="number" id="montoDevolver" min="1" step="any" placeholder="Ej: 135000" required>
+                </div>
+
+                <div class="summary-preview">
+                    <span>Interés / Ganancia:</span>
+                    <strong id="previewGanancia" style="color: var(--success);">$0</strong>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+                    <button type="submit" class="btn-confirm-approve">Confirmar Aprobación</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 <script>
-    // Cargar tickets guardados en el navegador
-    let tickets = JSON.parse(localStorage.getItem('app_tickets_clientes')) || [];
+    // Estado inicial en localStorage
+    let leads = JSON.parse(localStorage.getItem('finandesk_leads_v1')) || [];
+    let filtroActual = 'TODOS';
 
-    const form = document.getElementById('ticketForm');
-    const container = document.getElementById('ticketsContainer');
+    const leadForm = document.getElementById('leadForm');
+    const leadsContainer = document.getElementById('leadsContainer');
     const searchInput = document.getElementById('searchInput');
-    const ticketCount = document.getElementById('ticketCount');
+    const approveModal = document.getElementById('approveModal');
+    const approveForm = document.getElementById('approveForm');
+    const montoEnviadoInput = document.getElementById('montoEnviado');
+    const montoDevolverInput = document.getElementById('montoDevolver');
 
-    // Guardar en localStorage
-    function guardarStorage() {
-        localStorage.setItem('app_tickets_clientes', JSON.stringify(tickets));
+    // Fecha actual formateada (YYYY-MM-DD local) para calcular los montos de HOY
+    function obtenerFechaHoyISO() {
+        const hoy = new Date();
+        const year = hoy.getFullYear();
+        const month = String(hoy.getMonth() + 1).padStart(2, '0');
+        const day = String(hoy.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
-    // Generar número correlativo de ticket
-    function generarNumeroTicket() {
-        if (tickets.length === 0) return 'TCK-0001';
-        const maxNum = tickets.reduce((max, t) => {
-            const num = parseInt(t.id.replace('TCK-', ''), 10);
-            return num > max ? num : max;
+    // Mostrar fecha en barra superior
+    document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('es-AR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    // Formato moneda ARS
+    function formatearMoneda(valor) {
+        return new Intl.NumberFormat('es-AR', {
+            style: 'currency',
+            currency: 'ARS',
+            maximumFractionDigits: 0
+        }).format(valor || 0);
+    }
+
+    function guardarDatos() {
+        localStorage.setItem('finandesk_leads_v1', JSON.stringify(leads));
+        actualizarKPIs();
+    }
+
+    function generarCodigoLead() {
+        if (leads.length === 0) return 'SOL-0001';
+        const max = leads.reduce((acc, item) => {
+            const num = parseInt(item.id.replace('SOL-', ''), 10);
+            return num > acc ? num : acc;
         }, 0);
-        return 'TCK-' + String(maxNum + 1).padStart(4, '0');
+        return 'SOL-' + String(max + 1).padStart(4, '0');
     }
 
-    // Crear nuevo ticket
-    form.addEventListener('submit', function(e) {
+    // Actualizar indicadores superiores del día
+    function actualizarKPIs() {
+        const hoyISO = obtenerFechaHoyISO();
+
+        const aprobadosHoy = leads.filter(l => l.estado === 'APROBADO' && l.fechaAprobacionISO === hoyISO);
+        const totalEnviadoHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoEnviado || 0), 0);
+        const totalDevolverHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoDevolver || 0), 0);
+        const gananciaHoy = totalDevolverHoy - totalEnviadoHoy;
+        const pendientesCount = leads.filter(l => l.estado === 'PENDIENTE').length;
+
+        document.getElementById('kpiEnviadoHoy').textContent = formatearMoneda(totalEnviadoHoy);
+        document.getElementById('kpiCantidadHoy').textContent = `${aprobadosHoy.length} ${aprobadosHoy.length === 1 ? 'préstamo aprobado' : 'préstamos aprobados'} hoy`;
+        document.getElementById('kpiDevolverHoy').textContent = formatearMoneda(totalDevolverHoy);
+        document.getElementById('kpiGananciaHoy').textContent = formatearMoneda(gananciaHoy);
+        document.getElementById('kpiPendientes').textContent = pendientesCount;
+    }
+
+    // Registrar nuevo LEAD
+    leadForm.addEventListener('submit', function(e) {
         e.preventDefault();
 
-        const nuevoTicket = {
-            id: generarNumeroTicket(),
+        const ahora = new Date();
+        const nuevoLead = {
+            id: generarCodigoLead(),
             whatsapp: document.getElementById('whatsapp').value.trim(),
             nombre: document.getElementById('nombre').value.trim(),
             dni: document.getElementById('dni').value.trim(),
             alias: document.getElementById('alias').value.trim(),
             nota: document.getElementById('nota').value.trim(),
-            estado: 'Pendiente',
-            fecha: new Date().toLocaleString('es-AR', {
+            estado: 'PENDIENTE',
+            fechaCreacion: ahora.toLocaleString('es-AR', {
                 day: '2-digit', month: '2-digit', year: 'numeric',
                 hour: '2-digit', minute: '2-digit'
-            })
+            }),
+            montoEnviado: null,
+            montoDevolver: null,
+            fechaAprobacionISO: null,
+            motivoDescarte: null
         };
 
-        tickets.unshift(nuevoTicket); // Agrega al principio
-        guardarStorage();
-        renderTickets(searchInput.value);
-        form.reset();
+        leads.unshift(nuevoLead);
+        guardarDatos();
+        renderLeads();
+        leadForm.reset();
         document.getElementById('whatsapp').focus();
     });
 
-    // Cambiar estado Pendiente / Resuelto
-    function toggleEstado(id) {
-        tickets = tickets.map(t => {
-            if (t.id === id) {
-                t.estado = t.estado === 'Pendiente' ? 'Resuelto' : 'Pendiente';
-            }
-            return t;
-        });
-        guardarStorage();
-        renderTickets(searchInput.value);
+    // Abrir modal para aprobar LEAD
+    function abrirModalAprobar(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+
+        document.getElementById('approveLeadId').value = lead.id;
+        document.getElementById('modalClientInfo').textContent = `${lead.id} • ${lead.nombre} (Alias: ${lead.alias})`;
+        montoEnviadoInput.value = lead.montoEnviado || '';
+        montoDevolverInput.value = lead.montoDevolver || '';
+        actualizarPreviewGanancia();
+
+        approveModal.classList.add('open');
+        montoEnviadoInput.focus();
     }
 
-    // Eliminar ticket
-    function eliminarTicket(id) {
-        if (confirm(`¿Seguro que deseas eliminar el ticket ${id}?`)) {
-            tickets = tickets.filter(t => t.id !== id);
-            guardarStorage();
-            renderTickets(searchInput.value);
+    function cerrarModal() {
+        approveModal.classList.remove('open');
+        approveForm.reset();
+    }
+
+    function actualizarPreviewGanancia() {
+        const enviado = parseFloat(montoEnviadoInput.value) || 0;
+        const devolver = parseFloat(montoDevolverInput.value) || 0;
+        const ganancia = devolver - enviado;
+        const preview = document.getElementById('previewGanancia');
+        preview.textContent = formatearMoneda(ganancia);
+        preview.style.color = ganancia >= 0 ? 'var(--success)' : 'var(--danger)';
+    }
+
+    montoEnviadoInput.addEventListener('input', actualizarPreviewGanancia);
+    montoDevolverInput.addEventListener('input', actualizarPreviewGanancia);
+
+    // Confirmar aprobación de préstamo
+    approveForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const id = document.getElementById('approveLeadId').value;
+        const enviado = parseFloat(montoEnviadoInput.value);
+        const devolver = parseFloat(montoDevolverInput.value);
+
+        leads = leads.map(l => {
+            if (l.id === id) {
+                return {
+                    ...l,
+                    estado: 'APROBADO',
+                    montoEnviado: enviado,
+                    montoDevolver: devolver,
+                    fechaAprobacionISO: obtenerFechaHoyISO(),
+                    motivoDescarte: null
+                };
+            }
+            return l;
+        });
+
+        guardarDatos();
+        renderLeads();
+        cerrarModal();
+    });
+
+    // Descartar LEAD
+    function descartarLead(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+
+        const motivo = prompt(`Descartar solicitud de ${lead.nombre}.\nPuedes ingresar un motivo (opcional):`);
+        if (motivo === null) return; // Canceló el prompt
+
+        leads = leads.map(l => {
+            if (l.id === id) {
+                return {
+                    ...l,
+                    estado: 'DESCARTADO',
+                    montoEnviado: null,
+                    montoDevolver: null,
+                    fechaAprobacionISO: null,
+                    motivoDescarte: motivo.trim() || 'Descartado por evaluación'
+                };
+            }
+            return l;
+        });
+
+        guardarDatos();
+        renderLeads();
+    }
+
+    // Volver LEAD a pendiente
+    function reabrirLead(id) {
+        leads = leads.map(l => {
+            if (l.id === id) {
+                return {
+                    ...l,
+                    estado: 'PENDIENTE',
+                    montoEnviado: null,
+                    montoDevolver: null,
+                    fechaAprobacionISO: null,
+                    motivoDescarte: null
+                };
+            }
+            return l;
+        });
+        guardarDatos();
+        renderLeads();
+    }
+
+    // Eliminar registro definitivo
+    function eliminarDefinitivo(id) {
+        if (confirm(`¿Eliminar permanentemente el registro ${id}?`)) {
+            leads = leads.filter(l => l.id !== id);
+            guardarDatos();
+            renderLeads();
         }
     }
 
-    // Copiar datos del ticket al portapapeles
-    function copiarTicket(id) {
-        const t = tickets.find(item => item.id === id);
-        if (!t) return;
+    // Copiar ficha del cliente / préstamo
+    function copiarFicha(id) {
+        const l = leads.find(item => item.id === id);
+        if (!l) return;
 
-        const texto = `🎫 *Ticket ${t.id}*\n` +
-                      `👤 *Cliente:* ${t.nombre}\n` +
-                      `🪪 *DNI:* ${t.dni}\n` +
-                      `📱 *WhatsApp:* ${t.whatsapp}\n` +
-                      `💳 *Alias:* ${t.alias}` +
-                      (t.nota ? `\n📝 *Detalle:* ${t.nota}` : '');
+        let texto = `📋 *Solicitud ${l.id}* (${l.estado})\n` +
+                    `👤 *Cliente:* ${l.nombre}\n` +
+                    `🪪 *DNI:* ${l.dni}\n` +
+                    `📱 *WhatsApp:* ${l.whatsapp}\n` +
+                    `💳 *Alias:* ${l.alias}`;
+
+        if (l.estado === 'APROBADO') {
+            texto += `\n\n✅ *PRÉSTAMO APROBADO*\n` +
+                     `💸 *Enviado:* ${formatearMoneda(l.montoEnviado)}\n` +
+                     `💰 *A devolver:* ${formatearMoneda(l.montoDevolver)}`;
+        }
 
         navigator.clipboard.writeText(texto).then(() => {
-            alert('Datos del ticket copiados al portapapeles.');
+            alert('Ficha copiada al portapapeles.');
         });
     }
 
-    // Limpiar teléfono para enlace de WhatsApp
-    function formatoLinkWhatsApp(telefono, ticket) {
-        const limpio = telefono.replace(/\D/g, '');
-        const mensaje = encodeURIComponent(`Hola ${ticket.nombre}, te escribimos por tu ticket *${ticket.id}*.`);
-        return `https://wa.me/${limpio}?text=${mensaje}`;
+    // Link directo a WhatsApp según estado
+    function linkWhatsApp(l) {
+        const tel = l.whatsapp.replace(/\D/g, '');
+        let msg = `Hola ${l.nombre}, te escribimos respecto a tu solicitud de préstamo (${l.id}).`;
+        if (l.estado === 'APROBADO') {
+            msg = `Hola ${l.nombre}, ¡tu préstamo (${l.id}) fue aprobado! Te transferimos ${formatearMoneda(l.montoEnviado)} al alias ${l.alias}. El monto total a devolver es ${formatearMoneda(l.montoDevolver)}.`;
+        }
+        return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
     }
 
-    // Renderizar lista en pantalla
-    function renderTickets(filtro = '') {
-        const termino = filtro.toLowerCase();
-        const filtrados = tickets.filter(t =>
-            t.nombre.toLowerCase().includes(termino) ||
-            t.dni.toLowerCase().includes(termino) ||
-            t.alias.toLowerCase().includes(termino) ||
-            t.whatsapp.toLowerCase().includes(termino) ||
-            t.id.toLowerCase().includes(termino)
-        );
+    // Cambiar pestaña de filtro
+    function cambiarFiltro(nuevoFiltro, btn) {
+        filtroActual = nuevoFiltro;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLeads();
+    }
 
-        ticketCount.textContent = filtrados.length;
+    // Renderizar listado
+    function renderLeads() {
+        const q = searchInput.value.toLowerCase().trim();
+
+        const filtrados = leads.filter(l => {
+            const coincideEstado = filtroActual === 'TODOS' || l.estado === filtroActual;
+            const coincideTexto =
+                l.nombre.toLowerCase().includes(q) ||
+                l.dni.toLowerCase().includes(q) ||
+                l.alias.toLowerCase().includes(q) ||
+                l.whatsapp.toLowerCase().includes(q) ||
+                l.id.toLowerCase().includes(q);
+            return coincideEstado && coincideTexto;
+        });
 
         if (filtrados.length === 0) {
-            container.innerHTML = `
+            leadsContainer.innerHTML = `
                 <div class="empty-state">
-                    <p>No hay tickets registrados${filtro ? ' que coincidan con la búsqueda' : ''}.</p>
+                    No se encontraron solicitudes en esta vista.
                 </div>`;
             return;
         }
 
-        container.innerHTML = filtrados.map(t => `
-            <div class="ticket-card ${t.estado === 'Resuelto' ? 'resuelto' : ''}">
-                <div class="ticket-header">
-                    <div>
-                        <span class="ticket-id">${t.id}</span>
-                        <span class="ticket-date"> • ${t.fecha}</span>
+        leadsContainer.innerHTML = filtrados.map(l => {
+            const claseEstado = l.estado.toLowerCase();
+            const ganancia = l.estado === 'APROBADO' ? (l.montoDevolver - l.montoEnviado) : 0;
+
+            return `
+            <article class="lead-card ${claseEstado}">
+                <div class="lead-top">
+                    <div class="lead-meta">
+                        <span class="lead-code">${l.id}</span>
+                        <span class="lead-time">${l.fechaCreacion}</span>
                     </div>
-                    <strong style="font-size:0.8rem; color: ${t.estado === 'Resuelto' ? '#16a34a' : '#d97706'}">
-                        ● ${t.estado}
-                    </strong>
+                    <span class="status-pill status-${claseEstado}">${l.estado}</span>
                 </div>
 
-                <div class="client-name">${t.nombre}</div>
+                <div class="client-title">${l.nombre}</div>
 
-                <div class="client-details">
-                    <div class="detail-item">
+                <div class="data-grid">
+                    <div class="data-cell">
                         <span>WhatsApp</span>
-                        <strong>${t.whatsapp}</strong>
+                        <strong>${l.whatsapp}</strong>
                     </div>
-                    <div class="detail-item">
+                    <div class="data-cell">
                         <span>DNI</span>
-                        <strong>${t.dni}</strong>
+                        <strong>${l.dni}</strong>
                     </div>
-                    <div class="detail-item">
-                        <span>Alias</span>
-                        <strong>${t.alias}</strong>
+                    <div class="data-cell">
+                        <span>Alias / CBU</span>
+                        <strong>${l.alias}</strong>
                     </div>
                 </div>
 
-                ${t.nota ? `<div class="ticket-note">"${t.nota}"</div>` : ''}
+                ${l.estado === 'APROBADO' ? `
+                    <div class="loan-box">
+                        <div class="loan-metric">
+                            <span>Monto Enviado</span>
+                            <strong>${formatearMoneda(l.montoEnviado)}</strong>
+                        </div>
+                        <div class="loan-metric">
+                            <span>Monto a Devolver</span>
+                            <strong>${formatearMoneda(l.montoDevolver)}</strong>
+                        </div>
+                        <div class="loan-metric">
+                            <span>Ganancia</span>
+                            <strong>${formatearMoneda(ganancia)}</strong>
+                        </div>
+                    </div>
+                ` : ''}
 
-                <div class="ticket-actions">
-                    <a href="${formatoLinkWhatsApp(t.whatsapp, t)}" target="_blank" class="btn-sm btn-wa">
-                        Abrir WhatsApp
+                ${l.estado === 'DESCARTADO' && l.motivoDescarte ? `
+                    <div class="discard-reason"><strong>Motivo de descarte:</strong> ${l.motivoDescarte}</div>
+                ` : ''}
+
+                ${l.nota ? `<div class="lead-note">${l.nota}</div>` : ''}
+
+                <div class="actions-bar">
+                    ${l.estado === 'PENDIENTE' ? `
+                        <button type="button" class="btn-action btn-approve" onclick="abrirModalAprobar('${l.id}')">
+                            ✓ Aprobar LEAD
+                        </button>
+                        <button type="button" class="btn-action btn-discard" onclick="descartarLead('${l.id}')">
+                            ✕ Descartar LEAD
+                        </button>
+                    ` : `
+                        ${l.estado === 'APROBADO' ? `
+                            <button type="button" class="btn-action btn-reset-status" onclick="abrirModalAprobar('${l.id}')">
+                                Editar Montos
+                            </button>
+                        ` : ''}
+                        <button type="button" class="btn-action btn-reset-status" onclick="reabrirLead('${l.id}')">
+                            Volver a Pendiente
+                        </button>
+                    `}
+
+                    <a href="${linkWhatsApp(l)}" target="_blank" class="btn-action btn-wa">
+                        WhatsApp
                     </a>
-                    <button type="button" class="btn-sm btn-copy" onclick="copiarTicket('${t.id}')">
-                        Copiar datos
+
+                    <button type="button" class="btn-action btn-copy" onclick="copiarFicha('${l.id}')">
+                        Copiar Datos
                     </button>
-                    <button type="button" class="btn-sm btn-status" onclick="toggleEstado('${t.id}')">
-                        ${t.estado === 'Pendiente' ? 'Marcar Resuelto' : 'Reabrir'}
-                    </button>
-                    <button type="button" class="btn-sm btn-delete" onclick="eliminarTicket('${t.id}')">
-                        Eliminar
+
+                    <button type="button" class="btn-action btn-delete-perm" title="Eliminar registro" onclick="eliminarDefinitivo('${l.id}')">
+                        🗑
                     </button>
                 </div>
-            </div>
-        `).join('');
+            </article>
+            `;
+        }).join('');
     }
 
-    // Buscar en tiempo real
-    searchInput.addEventListener('input', (e) => {
-        renderTickets(e.target.value);
-    });
+    searchInput.addEventListener('input', renderLeads);
 
-    // Exportar a archivo CSV compatible con Excel
+    // Exportar base de datos a CSV
     function exportarCSV() {
-        if (tickets.length === 0) {
-            alert('No hay tickets para exportar.');
+        if (leads.length === 0) {
+            alert('No hay registros para exportar.');
             return;
         }
 
-        const encabezados = ['Ticket', 'Fecha', 'Estado', 'Nombre y Apellido', 'DNI', 'WhatsApp', 'Alias', 'Detalle'];
-        const filas = tickets.map(t => [
-            t.id,
-            `"${t.fecha}"`,
-            t.estado,
-            `"${t.nombre.replace(/"/g, '""')}"`,
-            `"${t.dni}"`,
-            `"${t.whatsapp}"`,
-            `"${t.alias}"`,
-            `"${(t.nota || '').replace(/"/g, '""')}"`
+        const headers = ['ID', 'Fecha', 'Estado', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
+        const rows = leads.map(l => [
+            l.id,
+            `"${l.fechaCreacion}"`,
+            l.estado,
+            `"${l.nombre.replace(/"/g, '""')}"`,
+            `"${l.dni}"`,
+            `"${l.whatsapp}"`,
+            `"${l.alias}"`,
+            l.montoEnviado || 0,
+            l.montoDevolver || 0,
+            `"${(l.motivoDescarte || l.nota || '').replace(/"/g, '""')}"`
         ]);
 
-        const contenidoCSV = '\uFEFF' + [encabezados.join(';'), ...filas.map(f => f.join(';'))].join('\n');
-        const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+        const csv = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
-
-        const enlace = document.createElement('a');
-        enlace.href = url;
-        enlace.download = `tickets_clientes_${new Date().toISOString().slice(0,10)}.csv`;
-        enlace.click();
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `prestamos_leads_${obtenerFechaHoyISO()}.csv`;
+        a.click();
         URL.revokeObjectURL(url);
     }
 
-    // Inicializar vista
-    renderTickets();
+    // Cerrar modal con tecla Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && approveModal.classList.contains('open')) {
+            cerrarModal();
+        }
+    });
+
+    // Inicializar
+    actualizarKPIs();
+    renderLeads();
 </script>
 
 </body>
