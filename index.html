@@ -35,7 +35,7 @@
             --text-secondary: #475569;
             --text-muted: #64748b;
             --border: #e2e8f0;
-            --sidebar-width: 248px;
+            --sidebar-width: 244px;
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
             --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
             --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
@@ -62,7 +62,6 @@
             position: relative;
         }
 
-        /* MENÚ LATERAL IZQUIERDO */
         .sidebar {
             width: var(--sidebar-width);
             background: var(--primary);
@@ -75,7 +74,6 @@
             z-index: 900;
         }
 
-        /* En PC: cuando se colapsa desde las 3 líneas, se esconde */
         body.sidebar-collapsed .sidebar {
             width: 0;
             overflow: hidden;
@@ -85,9 +83,6 @@
         .sidebar-header {
             padding: 18px 18px 14px;
             border-bottom: 1px solid #1e293b;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             min-width: var(--sidebar-width);
         }
 
@@ -144,7 +139,6 @@
             z-index: 850;
         }
 
-        /* MÓVIL: menú oculto por defecto y se desliza al abrir */
         @media (max-width: 960px) {
             .sidebar {
                 position: fixed;
@@ -1118,7 +1112,6 @@
             background: var(--accent-hover);
         }
 
-        /* TOAST DE COPIADO */
         .toast {
             position: fixed;
             bottom: 22px;
@@ -1166,12 +1159,12 @@
 <body>
 
 <div class="app-shell">
-    <!-- MENÚ HAMBURGUESA / PANEL LATERAL IZQUIERDO (CARGADO DESDE menu.html) -->
+    <!-- MENÚ LATERAL IZQUIERDO (SINCRONIZADO CON menu.html) -->
     <aside class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
-            <span class="sidebar-brand-text">Menú Credevip</span>
+            <span class="sidebar-brand-text">Páginas</span>
         </div>
-        <div id="dynamicMenuMount" class="sidebar-nav"></div>
+        <nav id="credevipSharedMenu" class="sidebar-nav" aria-label="Páginas de Credevip"></nav>
     </aside>
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="cerrarMenuMovil()"></div>
 
@@ -1217,7 +1210,6 @@
                     <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta hoy: $0</span>
                 </div>
 
-                <!-- OBJETIVO DE HORAS DEL EMPLEADO EN TURNO -->
                 <div class="kpi-card shift-kpi">
                     <span class="kpi-label">Objetivo de Horas (Turno)</span>
                     <span class="kpi-value" id="kpiObjetivoHoras">0h / 0h</span>
@@ -1227,7 +1219,6 @@
                     <span class="kpi-sub" id="kpiHorasRestantes">Selecciona empleado y turno</span>
                 </div>
 
-                <!-- PAGO ESTIMADO DEL TURNO -->
                 <div class="kpi-card">
                     <span class="kpi-label">Pago Objetivo del Turno</span>
                     <span class="kpi-value" style="color: var(--accent);" id="kpiPagoTurno">$0</span>
@@ -1302,7 +1293,6 @@
                             </button>
                         </div>
 
-                        <!-- VISTA CUANDO HAY UN TURNO ACTIVO -->
                         <div id="shiftActiveBox" style="display: none;">
                             <div style="display:flex; justify-content:flex-end; margin-bottom: 10px;">
                                 <button type="button" class="btn-icon-tool" style="padding: 6px 10px; font-size: 0.8rem;" onclick="abrirModalGestionEmpleados()">
@@ -1541,70 +1531,70 @@
         </svg>
     `;
 
-    // Respaldo de menú por si se abre con file:// sin servidor HTTP
-    const CREDEVIP_MENU_FALLBACK = `
-        <a class="nav-item active" data-page="dashboard" href="index.html">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
-                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
-                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
-            </svg>
-            <span>Tickets y Turnos</span>
-        </a>
-        <a class="nav-item" data-page="morosos" href="#morosos" onclick="event.preventDefault(); filtrarDesdeMenu('MOROSO');">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <span>Morosos</span>
-        </a>
-        <a class="nav-item" data-page="vip100" href="#vip100" onclick="event.preventDefault(); filtrarDesdeMenu('COBRADO');">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-            </svg>
-            <span>Clientes %100</span>
-        </a>
-        <a class="nav-item" data-page="empleados" href="#empleados" onclick="event.preventDefault(); abrirModalGestionEmpleados();">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Empleados</span>
-        </a>
-        <a class="nav-item" data-page="exportar" href="#exportar" onclick="event.preventDefault(); exportarCSV();">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Exportar CSV</span>
-        </a>
-    `;
+    // ==========================================
+    // MENÚ COMPARTIDO DESDE menu.html
+    // ==========================================
+    const MENU_STORAGE_KEY = 'credevip_menu_pages_v1';
 
-    async function cargarMenuExterno() {
-        const mount = document.getElementById('dynamicMenuMount');
-        try {
-            const resp = await fetch('menu.html', { cache: 'no-store' });
-            if (!resp.ok) throw new Error('No se pudo cargar menu.html');
-            const htmlText = await resp.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlText, 'text/html');
-            const sourceNav = doc.getElementById('credevip-menu-source');
-            if (sourceNav && sourceNav.innerHTML.trim()) {
-                mount.innerHTML = sourceNav.innerHTML;
-                // Re-ejecutar scripts inline si menu.html incluye onclick handlers ya declarados en window
-                return;
-            }
-            mount.innerHTML = CREDEVIP_MENU_FALLBACK;
-        } catch (err) {
-            mount.innerHTML = CREDEVIP_MENU_FALLBACK;
+    const DEFAULT_MENU_PAGES = [
+        {
+            id: 'pg-inicio',
+            nombre: 'Inicio',
+            redireccion: 'index.html',
+            icono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>'
+        },
+        {
+            id: 'pg-menu',
+            nombre: 'Gestionar Menú',
+            redireccion: 'menu.html',
+            icono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>'
         }
+    ];
+
+    function prepararSvgMenu(svgStr) {
+        const limpio = (svgStr || '').trim();
+        if (!limpio.toLowerCase().includes('<svg')) {
+            return '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>';
+        }
+        return limpio.replace(/<svg\b([^>]*)>/i, (match, attrs) => {
+            if (/class=/i.test(attrs)) {
+                return `<svg${attrs.replace(/class=(["'])(.*?)\1/i, 'class=$1$2 nav-icon$1')}>`;
+            }
+            return `<svg class="nav-icon"${attrs}>`;
+        });
     }
+
+    function renderMenuCompartido() {
+        const mount = document.getElementById('credevipSharedMenu');
+        let pages = JSON.parse(localStorage.getItem(MENU_STORAGE_KEY));
+        if (!Array.isArray(pages)) {
+            pages = [...DEFAULT_MENU_PAGES];
+            localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(pages));
+        }
+
+        const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+        mount.innerHTML = pages.map(pg => {
+            const hrefLimpio = (pg.redireccion || '').trim();
+            const esExterna = /^https?:\/\//i.test(hrefLimpio);
+            const targetAttr = esExterna ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const archivoDestino = hrefLimpio.split('?')[0].split('#')[0].split('/').pop().toLowerCase();
+            const isActive = !esExterna && archivoDestino === currentFile ? ' active' : '';
+
+            return `
+                <a class="nav-item${isActive}" href="${hrefLimpio}"${targetAttr}>
+                    ${prepararSvgMenu(pg.icono)}
+                    <span>${pg.nombre}</span>
+                </a>
+            `;
+        }).join('');
+    }
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === MENU_STORAGE_KEY) {
+            renderMenuCompartido();
+        }
+    });
 
     function toggleMenu() {
         if (window.innerWidth <= 960) {
@@ -1616,17 +1606,6 @@
 
     function cerrarMenuMovil() {
         document.body.classList.remove('mobile-sidebar-open');
-    }
-
-    function filtrarDesdeMenu(estado) {
-        const tabBtn = document.querySelector(`.tab-btn[data-filter="${estado}"]`);
-        if (tabBtn) {
-            cambiarFiltro(estado, tabBtn);
-        } else {
-            filtroActual = estado;
-            renderLeads();
-        }
-        cerrarMenuMovil();
     }
 
     // ==========================================
@@ -1642,7 +1621,6 @@
     let shiftTimerInterval = null;
     let toastTimeout = null;
 
-    // Referencias DOM
     const leadForm = document.getElementById('leadForm');
     const leadsContainer = document.getElementById('leadsContainer');
     const searchInput = document.getElementById('searchInput');
@@ -1656,9 +1634,6 @@
     const montoEnviadoInput = document.getElementById('montoEnviado');
     const montoDevolverInput = document.getElementById('montoDevolver');
 
-    // ==========================================
-    // UTILIDADES
-    // ==========================================
     function obtenerFechaHoyISO() {
         const hoy = new Date();
         const year = hoy.getFullYear();
@@ -1873,7 +1848,6 @@
         }
     }
 
-    // Modal agregar / editar empleado
     function abrirModalEmpleado(empId = null) {
         const editIdInput = document.getElementById('editEmpId');
         const nameInput = document.getElementById('newEmpName');
@@ -1919,20 +1893,13 @@
         if (!nombre || !tarifaHora || tarifaHora <= 0) return;
 
         if (editId) {
-            empleados = empleados.map(emp => {
-                if (emp.id === editId) {
-                    return { ...emp, nombre, tarifaHora };
-                }
-                return emp;
-            });
-
+            empleados = empleados.map(emp => emp.id === editId ? { ...emp, nombre, tarifaHora } : emp);
             if (turnoActivo && turnoActivo.empleadoId === editId) {
                 turnoActivo.empleadoNombre = nombre;
                 turnoActivo.tarifaHora = tarifaHora;
                 localStorage.setItem('credevip_turno_activo_v1', JSON.stringify(turnoActivo));
                 actualizarInterfazTurno();
             }
-
             localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
             renderSelectEmpleados(editId);
             if (manageEmployeesModal.classList.contains('open')) {
@@ -1940,11 +1907,7 @@
             }
             mostrarToast('Empleado actualizado');
         } else {
-            const nuevoEmp = {
-                id: 'EMP-' + Date.now(),
-                nombre,
-                tarifaHora
-            };
+            const nuevoEmp = { id: 'EMP-' + Date.now(), nombre, tarifaHora };
             empleados.push(nuevoEmp);
             localStorage.setItem('credevip_empleados_v1', JSON.stringify(empleados));
             renderSelectEmpleados(nuevoEmp.id);
@@ -1954,11 +1917,9 @@
         cerrarModalEmpleado();
     });
 
-    // Modal gestionar empleados disponibles
     function abrirModalGestionEmpleados() {
         renderListaGestionEmpleados();
         manageEmployeesModal.classList.add('open');
-        cerrarMenuMovil();
     }
 
     function cerrarModalGestionEmpleados() {
@@ -2076,7 +2037,6 @@
         document.getElementById('whatsapp').focus();
     });
 
-    // Habilitar Préstamo
     function abrirModalAprobar(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -2133,23 +2093,13 @@
         cerrarModal();
     });
 
-    // Marcar como COBRADO -> Cliente %100
     function marcarCobrado(id) {
-        leads = leads.map(l => {
-            if (l.id === id) {
-                return {
-                    ...l,
-                    estado: 'COBRADO'
-                };
-            }
-            return l;
-        });
+        leads = leads.map(l => l.id === id ? { ...l, estado: 'COBRADO' } : l);
         guardarDatos();
         renderLeads();
         mostrarToast('Marcado como COBRADO — Cliente %100');
     }
 
-    // Marcar como MOROSO (nunca se logró cobrar)
     function marcarMoroso(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -2157,16 +2107,11 @@
         const obs = prompt(`Marcar a ${lead.nombre} (${lead.id}) como MOROSO por falta de cobro.\nObservación (opcional):`);
         if (obs === null) return;
 
-        leads = leads.map(l => {
-            if (l.id === id) {
-                return {
-                    ...l,
-                    estado: 'MOROSO',
-                    motivoDescarte: obs.trim() || 'Sin cobro registrado'
-                };
-            }
-            return l;
-        });
+        leads = leads.map(l => l.id === id ? {
+            ...l,
+            estado: 'MOROSO',
+            motivoDescarte: obs.trim() || 'Sin cobro registrado'
+        } : l);
         guardarDatos();
         renderLeads();
         mostrarToast('Registrado como MOROSO');
@@ -2179,38 +2124,28 @@
         const motivo = prompt(`Descartar solicitud de ${lead.nombre} (${lead.id}).\nMotivo (opcional):`);
         if (motivo === null) return;
 
-        leads = leads.map(l => {
-            if (l.id === id) {
-                return {
-                    ...l,
-                    estado: 'DESCARTADO',
-                    montoEnviado: null,
-                    montoDevolver: null,
-                    fechaAprobacionISO: null,
-                    motivoDescarte: motivo.trim() || 'Descartado por evaluación'
-                };
-            }
-            return l;
-        });
+        leads = leads.map(l => l.id === id ? {
+            ...l,
+            estado: 'DESCARTADO',
+            montoEnviado: null,
+            montoDevolver: null,
+            fechaAprobacionISO: null,
+            motivoDescarte: motivo.trim() || 'Descartado por evaluación'
+        } : l);
 
         guardarDatos();
         renderLeads();
     }
 
     function reabrirLead(id) {
-        leads = leads.map(l => {
-            if (l.id === id) {
-                return {
-                    ...l,
-                    estado: 'PENDIENTE',
-                    montoEnviado: null,
-                    montoDevolver: null,
-                    fechaAprobacionISO: null,
-                    motivoDescarte: null
-                };
-            }
-            return l;
-        });
+        leads = leads.map(l => l.id === id ? {
+            ...l,
+            estado: 'PENDIENTE',
+            montoEnviado: null,
+            montoDevolver: null,
+            fechaAprobacionISO: null,
+            motivoDescarte: null
+        } : l);
         guardarDatos();
         renderLeads();
     }
@@ -2472,7 +2407,7 @@
     });
 
     // Inicialización
-    cargarMenuExterno();
+    renderMenuCompartido();
     renderSelectEmpleados();
     actualizarInterfazTurno();
     actualizarKPIs();
