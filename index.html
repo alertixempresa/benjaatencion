@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinanDesk | Gestión de Solicitudes de Préstamos</title>
+    <title>FinanDesk | Originación de Préstamos & Control de Turnos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,10 +53,12 @@
         .topbar {
             background: var(--primary);
             color: white;
-            padding: 16px 28px;
+            padding: 14px 28px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             border-bottom: 1px solid #1e293b;
         }
 
@@ -78,17 +80,50 @@
             letter-spacing: 0.05em;
         }
 
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .active-operator-pill {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+
+        .dot-idle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
         .today-date {
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: #94a3b8;
             font-weight: 500;
         }
 
         /* CONTENEDOR PRINCIPAL */
         .wrapper {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 24px 20px 0;
+            padding: 22px 20px 0;
         }
 
         /* KPI BAR SUPERIOR */
@@ -99,13 +134,13 @@
             margin-bottom: 24px;
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 1024px) {
             .kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 540px) {
             .kpi-grid {
                 grid-template-columns: 1fr;
             }
@@ -115,11 +150,11 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 18px 20px;
+            padding: 16px 20px;
             box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .kpi-card.highlight {
@@ -128,9 +163,13 @@
             border: none;
         }
 
+        .kpi-card.shift-kpi {
+            border-top: 3px solid var(--accent);
+        }
+
         .kpi-label {
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--text-muted);
@@ -141,7 +180,7 @@
         }
 
         .kpi-value {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             color: var(--text-main);
@@ -152,7 +191,7 @@
         }
 
         .kpi-sub {
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--text-secondary);
         }
 
@@ -160,66 +199,191 @@
             color: #cbd5e1;
         }
 
+        /* BARRA DE PROGRESO DE TURNO */
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease, background-color 0.3s ease;
+        }
+
+        .progress-fill.completed {
+            background: var(--success);
+        }
+
         /* LAYOUT 2 COLUMNAS */
         .main-grid {
             display: grid;
-            grid-template-columns: 380px 1fr;
+            grid-template-columns: 390px 1fr;
             gap: 24px;
             align-items: start;
         }
 
-        @media (max-width: 920px) {
+        @media (max-width: 960px) {
             .main-grid {
                 grid-template-columns: 1fr;
             }
         }
 
+        .left-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         .panel {
             background: var(--surface);
             border-radius: 14px;
-            padding: 24px;
+            padding: 22px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-md);
         }
 
         .panel-title {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .panel-subtitle {
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
-        /* FORMULARIO */
+        /* PANEL DE TURNO EMPLEADO (IZQUIERDA ARRIBA) */
+        .shift-panel {
+            border-top: 4px solid var(--accent);
+        }
+
+        .select-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .select-row select {
+            flex: 1;
+        }
+
+        .btn-icon-add {
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+            padding: 0 13px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .btn-icon-add:hover {
+            background: #dbeafe;
+        }
+
+        .hours-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .preset-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 7px 4px;
+            font-size: 0.8rem;
+            border-radius: 7px;
+        }
+
+        .preset-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .shift-summary-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+            margin-bottom: 14px;
+        }
+
+        .shift-row-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.83rem;
+            margin-bottom: 6px;
+        }
+
+        .shift-row-stat:last-child {
+            margin-bottom: 0;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .btn-start-shift {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 11px;
+        }
+
+        .btn-start-shift:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-end-shift {
+            width: 100%;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+            padding: 10px;
+        }
+
+        .btn-end-shift:hover {
+            background: #fee2e2;
+        }
+
+        /* FORMULARIOS */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             color: var(--text-secondary);
         }
 
-        input, textarea {
+        input, select, textarea {
             width: 100%;
-            padding: 10px 13px;
+            padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             color: var(--text-main);
             background: var(--surface-alt);
             transition: all 0.15s ease;
         }
 
-        input:focus, textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: none;
             background: #fff;
             border-color: var(--accent);
@@ -231,7 +395,7 @@
             border: none;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
@@ -244,8 +408,8 @@
             background: var(--accent);
             color: white;
             padding: 12px;
-            font-size: 0.94rem;
-            margin-top: 6px;
+            font-size: 0.92rem;
+            margin-top: 4px;
             box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
         }
 
@@ -265,7 +429,7 @@
 
         .tabs {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             background: var(--surface-alt);
             padding: 4px;
             border-radius: 9px;
@@ -276,8 +440,8 @@
         .tab-btn {
             background: transparent;
             color: var(--text-secondary);
-            padding: 6px 12px;
-            font-size: 0.82rem;
+            padding: 6px 11px;
+            font-size: 0.8rem;
             border-radius: 6px;
         }
 
@@ -305,7 +469,7 @@
             color: var(--text-main);
             border: 1px solid var(--border);
             padding: 9px 14px;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
         }
 
         .btn-export:hover {
@@ -339,7 +503,7 @@
         .lead-card.descartado {
             border-left-color: var(--danger);
             background: #fafafa;
-            opacity: 0.78;
+            opacity: 0.8;
         }
 
         .lead-top {
@@ -355,24 +519,34 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .lead-code {
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-secondary);
             background: #f1f5f9;
             padding: 3px 8px;
             border-radius: 5px;
         }
 
+        .operator-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e40af;
+            background: #eff6ff;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
         .lead-time {
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             color: var(--text-muted);
         }
 
         .status-pill {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 99px;
@@ -399,7 +573,7 @@
         }
 
         .client-title {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 12px;
@@ -424,7 +598,7 @@
 
         .data-cell span {
             display: block;
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             color: var(--text-muted);
             font-weight: 600;
@@ -432,12 +606,11 @@
         }
 
         .data-cell strong {
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--text-main);
             word-break: break-all;
         }
 
-        /* CAJA FINANCIERA CUANDO ESTA APROBADO */
         .loan-box {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -457,19 +630,19 @@
 
         .loan-metric span {
             display: block;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             color: #065f46;
             font-weight: 600;
         }
 
         .loan-metric strong {
-            font-size: 1.02rem;
+            font-size: 1rem;
             color: #047857;
             font-weight: 800;
         }
 
         .lead-note {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-secondary);
             background: #f8fafc;
             padding: 8px 12px;
@@ -479,7 +652,7 @@
         }
 
         .discard-reason {
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             color: var(--danger);
             background: var(--danger-bg);
             padding: 8px 12px;
@@ -499,7 +672,7 @@
 
         .btn-action {
             padding: 7px 12px;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             border-radius: 7px;
             text-decoration: none;
         }
@@ -559,7 +732,7 @@
             background: var(--danger-bg);
         }
 
-        /* MODAL DE APROBACION */
+        /* MODALES */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -591,12 +764,12 @@
         }
 
         .modal-header h3 {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: var(--text-main);
         }
 
         .modal-header p {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
             margin-top: 4px;
         }
@@ -650,13 +823,19 @@
     <header class="topbar">
         <div class="brand">
             <span>FinanDesk</span>
-            <span class="brand-badge">Originación</span>
+            <span class="brand-badge">Originación & Turnos</span>
         </div>
-        <div class="today-date" id="currentDateDisplay"></div>
+        <div class="topbar-right">
+            <div class="active-operator-pill" id="topbarShiftStatus">
+                <span class="dot-idle"></span>
+                <span>Sin turno activo</span>
+            </div>
+            <div class="today-date" id="currentDateDisplay"></div>
+        </div>
     </header>
 
     <div class="wrapper">
-        <!-- INDICADORES DEL DÍA (ARRIBA DEL PANEL) -->
+        <!-- INDICADORES DEL DÍA Y OBJETIVO DE HORAS (ARRIBA DEL PANEL) -->
         <section class="kpi-grid">
             <div class="kpi-card highlight">
                 <span class="kpi-label">Capital Colocado Hoy</span>
@@ -667,58 +846,146 @@
             <div class="kpi-card">
                 <span class="kpi-label">A Devolver (Generado Hoy)</span>
                 <span class="kpi-value" id="kpiDevolverHoy">$0</span>
-                <span class="kpi-sub">Total pactado a cobrar</span>
+                <span class="kpi-sub" id="kpiGananciaHoySub">Ganancia neta: $0</span>
             </div>
 
-            <div class="kpi-card">
-                <span class="kpi-label">Ganancia Proyectada Hoy</span>
-                <span class="kpi-value" style="color: var(--success);" id="kpiGananciaHoy">$0</span>
-                <span class="kpi-sub">Interés neto generado hoy</span>
+            <!-- OBJETIVO DE HORAS DEL EMPLEADO EN TURNO -->
+            <div class="kpi-card shift-kpi">
+                <span class="kpi-label">Objetivo de Horas (Turno)</span>
+                <span class="kpi-value" id="kpiObjetivoHoras">0h / 0h</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="kpiHorasProgress"></div>
+                </div>
+                <span class="kpi-sub" id="kpiHorasRestantes">Selecciona empleado y turno</span>
             </div>
 
+            <!-- PAGO ESTIMADO DEL TURNO -->
             <div class="kpi-card">
-                <span class="kpi-label">Leads en Evaluación</span>
-                <span class="kpi-value" style="color: var(--warning);" id="kpiPendientes">0</span>
-                <span class="kpi-sub">Solicitudes pendientes de gestión</span>
+                <span class="kpi-label">Pago Objetivo del Turno</span>
+                <span class="kpi-value" style="color: var(--accent);" id="kpiPagoTurno">$0</span>
+                <span class="kpi-sub" id="kpiTarifaInfo">Tarifa por hora: $0</span>
             </div>
         </section>
 
         <!-- GRID PRINCIPAL -->
         <div class="main-grid">
-            <!-- IZQUIERDA: FORMULARIO DE CARGA DE LEAD -->
-            <aside class="panel">
-                <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
-                <p class="panel-subtitle">Ingresa los datos del solicitante para registrar el ticket.</p>
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="left-stack">
 
-                <form id="leadForm">
-                    <div class="form-group">
-                        <label for="whatsapp">WhatsApp *</label>
-                        <input type="tel" id="whatsapp" placeholder="Ej: 5492645123456" required>
+                <!-- 1. CONTROL DE TURNO Y EMPLEADO -->
+                <section class="panel shift-panel">
+                    <div class="panel-title">
+                        <span>Turno & Objetivo de Horas</span>
+                        <span id="shiftBadgeState" style="font-size: 0.72rem; color: var(--accent); font-weight: 700;"></span>
+                    </div>
+                    <p class="panel-subtitle">Selecciona el operador activo y las horas objetivo a cumplir.</p>
+
+                    <div id="shiftSetupBox">
+                        <div class="form-group">
+                            <label for="employeeSelect">Empleado en Turno *</label>
+                            <div class="select-row">
+                                <select id="employeeSelect"></select>
+                                <button type="button" class="btn-icon-add" title="Agregar nuevo empleado" onclick="abrirModalEmpleado()">+</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Duración del Turno (Horas Objetivo) *</label>
+                            <div class="hours-presets">
+                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(4, this)">4 hs</button>
+                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(6, this)">6 hs</button>
+                                <button type="button" class="preset-btn active" onclick="seleccionarPresetHoras(8, this)">8 hs</button>
+                                <button type="button" class="preset-btn" onclick="seleccionarPresetHoras(10, this)">10 hs</button>
+                            </div>
+                            <input type="number" id="targetHoursInput" min="0.5" max="24" step="0.5" value="8" placeholder="Horas objetivo">
+                        </div>
+
+                        <div class="shift-summary-box">
+                            <div class="shift-row-stat">
+                                <span style="color: var(--text-muted);">Valor hora del empleado:</span>
+                                <strong id="previewHourlyRate">$0</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: var(--text-muted);">Objetivo a cumplir:</span>
+                                <strong id="previewTargetHours">8 horas</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: var(--text-main); font-weight: 600;">Total a pagar por turno:</span>
+                                <strong style="color: var(--success);" id="previewTotalPay">$0</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-start-shift" onclick="iniciarTurno()">
+                            ▶ Iniciar Turno de Trabajo
+                        </button>
                     </div>
 
-                    <div class="form-group">
-                        <label for="nombre">Nombre y Apellido *</label>
-                        <input type="text" id="nombre" placeholder="Ej: Martín Gómez" required>
-                    </div>
+                    <!-- VISTA CUANDO HAY UN TURNO ACTIVO -->
+                    <div id="shiftActiveBox" style="display: none;">
+                        <div class="shift-summary-box" style="background: #eff6ff; border-color: #bfdbfe;">
+                            <div class="shift-row-stat">
+                                <span style="color: #1e40af;">Operador activo:</span>
+                                <strong id="activeEmpName" style="color: #0f172a;">-</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: #1e40af;">Inicio de turno:</span>
+                                <strong id="activeStartTime">-</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: #1e40af;">Objetivo a lograr:</span>
+                                <strong id="activeGoalText" style="color: var(--accent);">-</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: #1e40af;">Tiempo transcurrido:</span>
+                                <strong id="activeElapsedText">00:00:00</strong>
+                            </div>
+                            <div class="shift-row-stat">
+                                <span style="color: #065f46; font-weight: 600;">Pago objetivo turno:</span>
+                                <strong id="activeTargetPay" style="color: var(--success);">$0</strong>
+                            </div>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="dni">DNI *</label>
-                        <input type="text" id="dni" placeholder="Ej: 36.450.120" required>
+                        <button type="button" class="btn-end-shift" onclick="finalizarTurno()">
+                            ■ Finalizar / Cambiar Turno
+                        </button>
                     </div>
+                </section>
 
-                    <div class="form-group">
-                        <label for="alias">ALIAS / CBU *</label>
-                        <input type="text" id="alias" placeholder="Ej: martin.gomez.mp" required>
-                    </div>
+                <!-- 2. FORMULARIO DE CARGA DE LEAD -->
+                <section class="panel">
+                    <h2 class="panel-title">Nueva Solicitud (LEAD)</h2>
+                    <p class="panel-subtitle">El ticket quedará asignado al empleado en turno.</p>
 
-                    <div class="form-group">
-                        <label for="nota">Monto solicitado / Observaciones</label>
-                        <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
-                    </div>
+                    <form id="leadForm">
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp *</label>
+                            <input type="tel" id="whatsapp" placeholder="Ej: 5492645123456" required>
+                        </div>
 
-                    <button type="submit" class="btn-submit">+ Registrar Solicitud</button>
-                </form>
-            </aside>
+                        <div class="form-group">
+                            <label for="nombre">Nombre y Apellido *</label>
+                            <input type="text" id="nombre" placeholder="Ej: Martín Gómez" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dni">DNI *</label>
+                            <input type="text" id="dni" placeholder="Ej: 36.450.120" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alias">ALIAS / CBU *</label>
+                            <input type="text" id="alias" placeholder="Ej: martin.gomez.mp" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nota">Monto solicitado / Observaciones</label>
+                            <textarea id="nota" rows="2" placeholder="Ej: Solicita $100.000 a devolver en 15 días"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">+ Registrar Solicitud</button>
+                    </form>
+                </section>
+            </div>
 
             <!-- DERECHA: BANDEJA DE LEADS Y PRÉSTAMOS -->
             <main class="panel">
@@ -737,7 +1004,7 @@
                 </div>
 
                 <div class="toolbar">
-                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar cliente por nombre, DNI, alias o ID...">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Buscar por cliente, DNI, alias, empleado o ID...">
                     <button type="button" class="btn-export" onclick="exportarCSV()">Exportar Excel (CSV)</button>
                 </div>
 
@@ -780,20 +1047,62 @@
         </div>
     </div>
 
-<script>
-    // Estado inicial en localStorage
-    let leads = JSON.parse(localStorage.getItem('finandesk_leads_v1')) || [];
-    let filtroActual = 'TODOS';
+    <!-- MODAL PARA AGREGAR EMPLEADO RÁPIDO -->
+    <div class="modal-backdrop" id="employeeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Agregar Empleado</h3>
+                <p>Registra un operador y su tarifa por hora trabajada.</p>
+            </div>
 
+            <form id="employeeForm">
+                <div class="form-group">
+                    <label for="newEmpName">Nombre del Empleado *</label>
+                    <input type="text" id="newEmpName" placeholder="Ej: Camila Torres" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newEmpRate">Pago por Hora ($) *</label>
+                    <input type="number" id="newEmpRate" min="1" step="any" placeholder="Ej: 4500" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="cerrarModalEmpleado()">Cancelar</button>
+                    <button type="submit" class="btn-confirm-approve">Guardar Empleado</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    // ==========================================
+    // DATOS Y ALMACENAMIENTO LOCAL
+    // ==========================================
+    let leads = JSON.parse(localStorage.getItem('finandesk_leads_v1')) || [];
+    let empleados = JSON.parse(localStorage.getItem('finandesk_empleados_v1')) || [
+        { id: 'EMP-1', nombre: 'Operador Principal', tarifaHora: 4000 }
+    ];
+    let turnoActivo = JSON.parse(localStorage.getItem('finandesk_turno_activo_v1')) || null;
+    let historialTurnos = JSON.parse(localStorage.getItem('finandesk_turnos_hist_v1')) || [];
+    let filtroActual = 'TODOS';
+    let shiftTimerInterval = null;
+
+    // Referencias DOM
     const leadForm = document.getElementById('leadForm');
     const leadsContainer = document.getElementById('leadsContainer');
     const searchInput = document.getElementById('searchInput');
     const approveModal = document.getElementById('approveModal');
     const approveForm = document.getElementById('approveForm');
+    const employeeModal = document.getElementById('employeeModal');
+    const employeeForm = document.getElementById('employeeForm');
+    const employeeSelect = document.getElementById('employeeSelect');
+    const targetHoursInput = document.getElementById('targetHoursInput');
     const montoEnviadoInput = document.getElementById('montoEnviado');
     const montoDevolverInput = document.getElementById('montoDevolver');
 
-    // Fecha actual formateada (YYYY-MM-DD local) para calcular los montos de HOY
+    // ==========================================
+    // UTILIDADES DE FECHA Y MONEDA
+    // ==========================================
     function obtenerFechaHoyISO() {
         const hoy = new Date();
         const year = hoy.getFullYear();
@@ -802,12 +1111,10 @@
         return `${year}-${month}-${day}`;
     }
 
-    // Mostrar fecha en barra superior
     document.getElementById('currentDateDisplay').textContent = new Date().toLocaleDateString('es-AR', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
     });
 
-    // Formato moneda ARS
     function formatearMoneda(valor) {
         return new Intl.NumberFormat('es-AR', {
             style: 'currency',
@@ -816,6 +1123,214 @@
         }).format(valor || 0);
     }
 
+    // ==========================================
+    // GESTIÓN DE EMPLEADOS Y TURNOS
+    // ==========================================
+    function renderSelectEmpleados(seleccionarId = null) {
+        employeeSelect.innerHTML = empleados.map(emp =>
+            `<option value="${emp.id}">${emp.nombre} (${formatearMoneda(emp.tarifaHora)}/h)</option>`
+        ).join('');
+
+        if (seleccionarId) {
+            employeeSelect.value = seleccionarId;
+        }
+        actualizarPreviewTurno();
+    }
+
+    function seleccionarPresetHoras(horas, btn) {
+        targetHoursInput.value = horas;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        actualizarPreviewTurno();
+    }
+
+    targetHoursInput.addEventListener('input', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        actualizarPreviewTurno();
+    });
+
+    employeeSelect.addEventListener('change', actualizarPreviewTurno);
+
+    function actualizarPreviewTurno() {
+        const emp = empleados.find(e => e.id === employeeSelect.value);
+        const horas = parseFloat(targetHoursInput.value) || 0;
+        const tarifa = emp ? Number(emp.tarifaHora) : 0;
+        const totalPagar = tarifa * horas;
+
+        document.getElementById('previewHourlyRate').textContent = formatearMoneda(tarifa);
+        document.getElementById('previewTargetHours').textContent = `${horas} ${horas === 1 ? 'hora' : 'horas'}`;
+        document.getElementById('previewTotalPay').textContent = formatearMoneda(totalPagar);
+
+        if (!turnoActivo) {
+            document.getElementById('kpiObjetivoHoras').textContent = `0h / ${horas}h`;
+            document.getElementById('kpiHorasRestantes').textContent = emp ? `Listo para iniciar (${emp.nombre})` : 'Sin empleado';
+            document.getElementById('kpiPagoTurno').textContent = formatearMoneda(totalPagar);
+            document.getElementById('kpiTarifaInfo').textContent = `Tarifa: ${formatearMoneda(tarifa)}/h × ${horas}h`;
+        }
+    }
+
+    function iniciarTurno() {
+        const emp = empleados.find(e => e.id === employeeSelect.value);
+        const horasObjetivo = parseFloat(targetHoursInput.value);
+
+        if (!emp) {
+            alert('Selecciona o agrega un empleado primero.');
+            return;
+        }
+        if (!horasObjetivo || horasObjetivo <= 0) {
+            alert('Ingresa una cantidad válida de horas objetivo.');
+            return;
+        }
+
+        const ahora = new Date();
+        turnoActivo = {
+            empleadoId: emp.id,
+            empleadoNombre: emp.nombre,
+            tarifaHora: Number(emp.tarifaHora),
+            horasObjetivo: horasObjetivo,
+            inicioTimestamp: ahora.getTime(),
+            inicioHoraStr: ahora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+        };
+
+        localStorage.setItem('finandesk_turno_activo_v1', JSON.stringify(turnoActivo));
+        actualizarInterfazTurno();
+    }
+
+    function finalizarTurno() {
+        if (!turnoActivo) return;
+        const msTranscurridos = Date.now() - turnoActivo.inicioTimestamp;
+        const horasReales = +(msTranscurridos / 3600000).toFixed(2);
+        const pagoObjetivo = turnoActivo.tarifaHora * turnoActivo.horasObjetivo;
+
+        const confirmar = confirm(
+            `¿Finalizar turno de ${turnoActivo.empleadoNombre}?\n` +
+            `• Objetivo: ${turnoActivo.horasObjetivo} hs (${formatearMoneda(pagoObjetivo)})\n` +
+            `• Tiempo transcurrido: ${horasReales} hs`
+        );
+
+        if (!confirmar) return;
+
+        historialTurnos.unshift({
+            ...turnoActivo,
+            finTimestamp: Date.now(),
+            horasReales
+        });
+        localStorage.setItem('finandesk_turnos_hist_v1', JSON.stringify(historialTurnos));
+
+        turnoActivo = null;
+        localStorage.removeItem('finandesk_turno_activo_v1');
+        if (shiftTimerInterval) clearInterval(shiftTimerInterval);
+        actualizarInterfazTurno();
+    }
+
+    function actualizarInterfazTurno() {
+        const setupBox = document.getElementById('shiftSetupBox');
+        const activeBox = document.getElementById('shiftActiveBox');
+        const topbarStatus = document.getElementById('topbarShiftStatus');
+        const badgeState = document.getElementById('shiftBadgeState');
+
+        if (turnoActivo) {
+            setupBox.style.display = 'none';
+            activeBox.style.display = 'block';
+            badgeState.textContent = '● EN CURSO';
+
+            const pagoObjetivo = turnoActivo.tarifaHora * turnoActivo.horasObjetivo;
+            document.getElementById('activeEmpName').textContent = turnoActivo.empleadoNombre;
+            document.getElementById('activeStartTime').textContent = `${turnoActivo.inicioHoraStr} hs`;
+            document.getElementById('activeGoalText').textContent = `${turnoActivo.horasObjetivo} horas`;
+            document.getElementById('activeTargetPay').textContent = formatearMoneda(pagoObjetivo);
+
+            document.getElementById('kpiPagoTurno').textContent = formatearMoneda(pagoObjetivo);
+            document.getElementById('kpiTarifaInfo').textContent = `${turnoActivo.empleadoNombre} (${formatearMoneda(turnoActivo.tarifaHora)}/h)`;
+
+            topbarStatus.innerHTML = `
+                <span class="dot-live"></span>
+                <span><strong>${turnoActivo.empleadoNombre}</strong> • Obj: ${turnoActivo.horasObjetivo}h</span>
+            `;
+
+            actualizarCronometroTurno();
+            if (shiftTimerInterval) clearInterval(shiftTimerInterval);
+            shiftTimerInterval = setInterval(actualizarCronometroTurno, 1000);
+        } else {
+            setupBox.style.display = 'block';
+            activeBox.style.display = 'none';
+            badgeState.textContent = '';
+            document.getElementById('kpiHorasProgress').style.width = '0%';
+            document.getElementById('kpiHorasProgress').classList.remove('completed');
+
+            topbarStatus.innerHTML = `
+                <span class="dot-idle"></span>
+                <span>Sin turno activo</span>
+            `;
+            actualizarPreviewTurno();
+        }
+    }
+
+    function actualizarCronometroTurno() {
+        if (!turnoActivo) return;
+
+        const diffMs = Math.max(0, Date.now() - turnoActivo.inicioTimestamp);
+        const totalSeg = Math.floor(diffMs / 1000);
+        const hrs = Math.floor(totalSeg / 3600);
+        const mins = Math.floor((totalSeg % 3600) / 60);
+        const secs = totalSeg % 60;
+
+        const relojStr = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('activeElapsedText').textContent = relojStr;
+
+        const horasCumplidas = diffMs / 3600000;
+        const porcentaje = Math.min(100, (horasCumplidas / turnoActivo.horasObjetivo) * 100);
+        const faltanHoras = Math.max(0, turnoActivo.horasObjetivo - horasCumplidas);
+
+        document.getElementById('kpiObjetivoHoras').textContent = `${horasCumplidas.toFixed(1)}h / ${turnoActivo.horasObjetivo}h`;
+        const progressEl = document.getElementById('kpiHorasProgress');
+        progressEl.style.width = `${porcentaje}%`;
+
+        if (horasCumplidas >= turnoActivo.horasObjetivo) {
+            progressEl.classList.add('completed');
+            document.getElementById('kpiHorasRestantes').textContent = '¡Objetivo de horas cumplido!';
+        } else {
+            progressEl.classList.remove('completed');
+            const faltanMinsTotal = Math.ceil(faltanHoras * 60);
+            const fh = Math.floor(faltanMinsTotal / 60);
+            const fm = faltanMinsTotal % 60;
+            document.getElementById('kpiHorasRestantes').textContent = `Faltan ${fh}h ${fm}m para completar objetivo`;
+        }
+    }
+
+    // Modal agregar empleado
+    function abrirModalEmpleado() {
+        employeeModal.classList.add('open');
+        document.getElementById('newEmpName').focus();
+    }
+
+    function cerrarModalEmpleado() {
+        employeeModal.classList.remove('open');
+        employeeForm.reset();
+    }
+
+    employeeForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('newEmpName').value.trim();
+        const tarifaHora = parseFloat(document.getElementById('newEmpRate').value);
+
+        if (!nombre || !tarifaHora || tarifaHora <= 0) return;
+
+        const nuevoEmp = {
+            id: 'EMP-' + Date.now(),
+            nombre,
+            tarifaHora
+        };
+
+        empleados.push(nuevoEmp);
+        localStorage.setItem('finandesk_empleados_v1', JSON.stringify(empleados));
+        renderSelectEmpleados(nuevoEmp.id);
+        cerrarModalEmpleado();
+    });
+
+    // ==========================================
+    // GESTIÓN DE SOLICITUDES / LEADS
+    // ==========================================
     function guardarDatos() {
         localStorage.setItem('finandesk_leads_v1', JSON.stringify(leads));
         actualizarKPIs();
@@ -830,26 +1345,26 @@
         return 'SOL-' + String(max + 1).padStart(4, '0');
     }
 
-    // Actualizar indicadores superiores del día
     function actualizarKPIs() {
         const hoyISO = obtenerFechaHoyISO();
-
         const aprobadosHoy = leads.filter(l => l.estado === 'APROBADO' && l.fechaAprobacionISO === hoyISO);
         const totalEnviadoHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoEnviado || 0), 0);
         const totalDevolverHoy = aprobadosHoy.reduce((sum, l) => sum + Number(l.montoDevolver || 0), 0);
         const gananciaHoy = totalDevolverHoy - totalEnviadoHoy;
-        const pendientesCount = leads.filter(l => l.estado === 'PENDIENTE').length;
 
         document.getElementById('kpiEnviadoHoy').textContent = formatearMoneda(totalEnviadoHoy);
         document.getElementById('kpiCantidadHoy').textContent = `${aprobadosHoy.length} ${aprobadosHoy.length === 1 ? 'préstamo aprobado' : 'préstamos aprobados'} hoy`;
         document.getElementById('kpiDevolverHoy').textContent = formatearMoneda(totalDevolverHoy);
-        document.getElementById('kpiGananciaHoy').textContent = formatearMoneda(gananciaHoy);
-        document.getElementById('kpiPendientes').textContent = pendientesCount;
+        document.getElementById('kpiGananciaHoySub').textContent = `Ganancia neta hoy: ${formatearMoneda(gananciaHoy)}`;
     }
 
-    // Registrar nuevo LEAD
     leadForm.addEventListener('submit', function(e) {
         e.preventDefault();
+
+        const empSeleccionado = empleados.find(emp => emp.id === employeeSelect.value);
+        const operadorNombre = turnoActivo
+            ? turnoActivo.empleadoNombre
+            : (empSeleccionado ? empSeleccionado.nombre : 'Sin asignar');
 
         const ahora = new Date();
         const nuevoLead = {
@@ -859,6 +1374,7 @@
             dni: document.getElementById('dni').value.trim(),
             alias: document.getElementById('alias').value.trim(),
             nota: document.getElementById('nota').value.trim(),
+            operador: operadorNombre,
             estado: 'PENDIENTE',
             fechaCreacion: ahora.toLocaleString('es-AR', {
                 day: '2-digit', month: '2-digit', year: 'numeric',
@@ -877,7 +1393,6 @@
         document.getElementById('whatsapp').focus();
     });
 
-    // Abrir modal para aprobar LEAD
     function abrirModalAprobar(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
@@ -909,7 +1424,6 @@
     montoEnviadoInput.addEventListener('input', actualizarPreviewGanancia);
     montoDevolverInput.addEventListener('input', actualizarPreviewGanancia);
 
-    // Confirmar aprobación de préstamo
     approveForm.addEventListener('submit', function(e) {
         e.preventDefault();
         const id = document.getElementById('approveLeadId').value;
@@ -935,13 +1449,12 @@
         cerrarModal();
     });
 
-    // Descartar LEAD
     function descartarLead(id) {
         const lead = leads.find(l => l.id === id);
         if (!lead) return;
 
-        const motivo = prompt(`Descartar solicitud de ${lead.nombre}.\nPuedes ingresar un motivo (opcional):`);
-        if (motivo === null) return; // Canceló el prompt
+        const motivo = prompt(`Descartar solicitud de ${lead.nombre}.\nMotivo (opcional):`);
+        if (motivo === null) return;
 
         leads = leads.map(l => {
             if (l.id === id) {
@@ -961,7 +1474,6 @@
         renderLeads();
     }
 
-    // Volver LEAD a pendiente
     function reabrirLead(id) {
         leads = leads.map(l => {
             if (l.id === id) {
@@ -980,7 +1492,6 @@
         renderLeads();
     }
 
-    // Eliminar registro definitivo
     function eliminarDefinitivo(id) {
         if (confirm(`¿Eliminar permanentemente el registro ${id}?`)) {
             leads = leads.filter(l => l.id !== id);
@@ -989,7 +1500,6 @@
         }
     }
 
-    // Copiar ficha del cliente / préstamo
     function copiarFicha(id) {
         const l = leads.find(item => item.id === id);
         if (!l) return;
@@ -1011,7 +1521,6 @@
         });
     }
 
-    // Link directo a WhatsApp según estado
     function linkWhatsApp(l) {
         const tel = l.whatsapp.replace(/\D/g, '');
         let msg = `Hola ${l.nombre}, te escribimos respecto a tu solicitud de préstamo (${l.id}).`;
@@ -1021,7 +1530,6 @@
         return `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
     }
 
-    // Cambiar pestaña de filtro
     function cambiarFiltro(nuevoFiltro, btn) {
         filtroActual = nuevoFiltro;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1029,7 +1537,6 @@
         renderLeads();
     }
 
-    // Renderizar listado
     function renderLeads() {
         const q = searchInput.value.toLowerCase().trim();
 
@@ -1040,6 +1547,7 @@
                 l.dni.toLowerCase().includes(q) ||
                 l.alias.toLowerCase().includes(q) ||
                 l.whatsapp.toLowerCase().includes(q) ||
+                (l.operador || '').toLowerCase().includes(q) ||
                 l.id.toLowerCase().includes(q);
             return coincideEstado && coincideTexto;
         });
@@ -1061,6 +1569,7 @@
                 <div class="lead-top">
                     <div class="lead-meta">
                         <span class="lead-code">${l.id}</span>
+                        ${l.operador ? `<span class="operator-tag">Atendió: ${l.operador}</span>` : ''}
                         <span class="lead-time">${l.fechaCreacion}</span>
                     </div>
                     <span class="status-pill status-${claseEstado}">${l.estado}</span>
@@ -1101,7 +1610,7 @@
                 ` : ''}
 
                 ${l.estado === 'DESCARTADO' && l.motivoDescarte ? `
-                    <div class="discard-reason"><strong>Motivo de descarte:</strong> ${l.motivoDescarte}</div>
+                    <div class="discard-reason"><strong>Motivo:</strong> ${l.motivoDescarte}</div>
                 ` : ''}
 
                 ${l.nota ? `<div class="lead-note">${l.nota}</div>` : ''}
@@ -1144,17 +1653,17 @@
 
     searchInput.addEventListener('input', renderLeads);
 
-    // Exportar base de datos a CSV
     function exportarCSV() {
         if (leads.length === 0) {
             alert('No hay registros para exportar.');
             return;
         }
 
-        const headers = ['ID', 'Fecha', 'Estado', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
+        const headers = ['ID', 'Fecha', 'Operador', 'Estado', 'Cliente', 'DNI', 'WhatsApp', 'Alias', 'Monto Enviado', 'Monto a Devolver', 'Notas / Motivo'];
         const rows = leads.map(l => [
             l.id,
             `"${l.fechaCreacion}"`,
+            `"${(l.operador || '').replace(/"/g, '""')}"`,
             l.estado,
             `"${l.nombre.replace(/"/g, '""')}"`,
             `"${l.dni}"`,
@@ -1170,19 +1679,21 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `prestamos_leads_${obtenerFechaHoyISO()}.csv`;
+        a.download = `prestamos_turnos_${obtenerFechaHoyISO()}.csv`;
         a.click();
         URL.revokeObjectURL(url);
     }
 
-    // Cerrar modal con tecla Escape
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && approveModal.classList.contains('open')) {
+        if (e.key === 'Escape') {
             cerrarModal();
+            cerrarModalEmpleado();
         }
     });
 
-    // Inicializar
+    // Inicialización
+    renderSelectEmpleados();
+    actualizarInterfazTurno();
     actualizarKPIs();
     renderLeads();
 </script>
